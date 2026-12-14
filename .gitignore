@@ -235,8 +235,8 @@ models/
 *.bin
 *.safetensors
 
-# Model files (large, do not commit)
-models/
-*.gguf
-*.bin
-*.safetensors
+# OS / editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/

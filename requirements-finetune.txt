@@ -1,0 +1,11 @@
+# Extra dependencies for notebooks/06_finetune_lora.ipynb only (GPU workstation).
+# Install on top of requirements.txt:  pip install -r requirements-finetune.txt
+# Install a CUDA build of PyTorch first: https://pytorch.org/get-started/locally/
+python-dotenv
+transformers>=4.40.0
+peft>=0.10.0
+trl>=0.8.0
+accelerate>=0.29.0
+einops
+causal-conv1d>=1.2.0
+mamba-ssm>=2.0.0

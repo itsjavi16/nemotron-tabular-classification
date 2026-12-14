@@ -1,0 +1,7 @@
+model,accuracy_diff_vs_xgb,only_this_model_right,only_xgb_right,mcnemar_p
+Random Forest,-0.065,36,76,0.0002
+Nano 4B zero-shot,-0.065,73,113,0.0041
+Nano 4B few-shot,-0.0049,72,75,0.869
+Nano 30B zero-shot (reasoning on),0.0211,64,51,0.2631
+Nano 30B few-shot (reasoning on),-0.0846,54,106,0.0
+Nano 30B zero-shot (reasoning off),0.026,66,50,0.1634

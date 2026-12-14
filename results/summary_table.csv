@@ -1,0 +1,8 @@
+model,n,unparsed,accuracy,acc_ci_low,acc_ci_high,macro_f1,balanced_accuracy,accuracy_parsed_only,balanced_accuracy_parsed_only,ms_per_row
+Random Forest,615,0,0.6439,0.6053,0.6807,0.64,0.6398,0.6439,0.6398,
+XGBoost,615,0,0.7089,0.6718,0.7435,0.7067,0.7069,0.7089,0.7069,
+Nano 4B zero-shot,615,0,0.6439,0.6053,0.6807,0.6207,0.6264,0.6439,0.6264,3124.0
+Nano 4B few-shot,615,3,0.7041,0.6668,0.7388,0.7058,0.7103,0.7075,0.7136,4198.0
+Nano 30B zero-shot (reasoning on),615,0,0.7301,0.6936,0.7637,0.7291,0.7308,0.7301,0.7308,4185.0
+Nano 30B few-shot (reasoning on),615,52,0.6244,0.5855,0.6618,0.6515,0.6328,0.6821,0.6888,10712.0
+Nano 30B zero-shot (reasoning off),615,0,0.735,0.6987,0.7683,0.7331,0.7334,0.735,0.7334,3560.0

@@ -12,8 +12,8 @@
 ## Step 1 — Clone the Repository
 
 ```bash
-git clone https://github.com/itsjavi16/nemotron-classification.git
-cd nemotron-classification
+git clone https://github.com/itsjavi16/nemotron-tabular-classification.git
+cd nemotron-tabular-classification
 ```
 
 ---
@@ -74,7 +74,7 @@ ollama serve
 
 ## Step 5 — Download the Dataset
 
-The dataset downloads automatically on first run of `week1_baselines.ipynb`.
+The dataset downloads automatically on first run of `01_baselines.ipynb`, which also writes the train/test split to `data/`.
 
 ```python
 from datasets import load_dataset
@@ -94,44 +94,45 @@ ds = load_dataset("nvidia/Nemotron-Personas-USA")
 
 ---
 
-## Project Structure
+## Step 7 — (Optional) Fine-tuning setup
+
+Only needed for `06_finetune_lora.ipynb` on the FDS workstation:
+
+```bash
+pip install -r requirements-finetune.txt
+```
+
+Create a file called `.env` in the repo root (it is gitignored, never commit it):
 
 ```
-nemotron-classification/
-├── data/
-│   └── personas_sample_500.csv    # 500-row LLM test sample (gitignored)
-├── models/                        # Model files (gitignored)
-├── notebooks/
-│   ├── week1_baselines.ipynb      # RF and XGBoost baselines
-│   ├── week2_prompts.ipynb        # Prompt engineering pipeline
-│   ├── week3_nano4b_results.ipynb # Nano 4B experiments + K-Means
-│   ├── week4_nano30b_results.ipynb# Nano 30B experiments (FDS)
-│   └── week5_analysis.ipynb       # Error analysis + fine-tuning
-├── src/
-│   ├── serialize.py               # Row → natural language
-│   ├── prompts.py                 # Prompt builders
-│   ├── parse_response.py          # Extract label from response
-│   ├── infer_local.py             # Ollama inference (local)
-│   ├── infer_fds.py               # Ollama inference (FDS)
-│   └── evaluate.py                # Metrics computation
-├── results/
-│   └── metrics.csv                # All experiment results
-├── requirements.txt               # Python dependencies
-├── SETUP.md                       # This file
-└── README.md                      # Project overview
+HF_TOKEN=hf_your_token_here
 ```
+
+---
+
+## Project Structure
+
+See the layout in [`README.md`](README.md#repository-layout).
 
 ---
 
 ## Running Order
 
-Run notebooks in this order:
+Run notebooks in numeric order:
 
-1. `week1_baselines.ipynb` — establishes RF and XGBoost baselines
-2. `week2_prompts.ipynb` — builds and tests the prompt pipeline
-3. `week3_nano4b_results.ipynb` — runs Nano 4B experiments locally
-4. `week4_nano30b_results.ipynb` — runs Nano 30B experiments on FDS
-5. `week5_analysis.ipynb` — error analysis and fine-tuning
+1. `00_setup_verification.ipynb` — checks the environment, GPU and Ollama
+2. `01_baselines.ipynb` — downloads the data, creates the split, trains RF and XGBoost
+3. `02_prompt_engineering.ipynb` — builds and tests the prompt pipeline
+4. `03_nano4b.ipynb` — Nano 4B experiments (laptop)
+5. `04_nano30b.ipynb` — Nano 30B experiments (FDS workstation)
+6. `05_error_analysis.ipynb` — error analysis
+7. `06_finetune_lora.ipynb` — LoRA fine-tuning (optional, not yet run)
+
+Then rebuild the final table and chart:
+
+```bash
+python -m src.make_results_table
+```
 
 ---
 
