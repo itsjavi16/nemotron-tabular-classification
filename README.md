@@ -30,7 +30,7 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 | Random Forest | 64.4% (60.5–68.1) | 0.640 | 0.640 | 0 | < 1 ms |
 | Nano 30B few-shot, reasoning on | 62.4% (58.6–66.2) | 0.652 | 0.633 | 52 | 10.7 s |
 
-- **Source of truth:** `results/summary_table.csv` and `results/significance_vs_xgboost.csv`. Both are regenerated from the raw per-row predictions by `python -m src.make_results_table`.
+- **Source of truth:** `results/summary_table.csv` and `results/significance_vs_xgboost.csv`. Both are regenerated from the raw per-row predictions by `python -m src.make_results_table`. [`results/README.md`](results/README.md) explains every file in that folder.
 - **Unparsed answers.** Of the 30B few-shot run's 52, 36 hit the 2,048-token output limit mid-reasoning and 16 were request errors or timeouts. Scored only on the rows that did parse, that run reaches 68.2%. Earlier tables in the notebooks used that "parsed-only" convention, which is why some numbers there differ slightly.
 - **Balanced accuracy vs. AUC.** The LLMs output a hard label, not a probability, so their "AUC" is really balanced accuracy, and the table reports it under that name. With probabilities, RF and XGBoost reach an AUC of 0.680 and 0.745.
 - **Hardware.** 4B ran on an RTX 4060 laptop (8 GB). 30B (MoE, 3B active parameters, Q4_K_M) ran on an RTX 5000 Ada workstation (32 GB).
@@ -49,7 +49,6 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 ```
 ├── notebooks/
 │   ├── 00_setup_verification.ipynb   # check environment, GPU, Ollama
-│   ├── 00_timing_test.ipynb          # early latency benchmark
 │   ├── 01_baselines.ipynb            # data sampling/split, EDA, RF + XGBoost
 │   ├── 02_prompt_engineering.ipynb   # serialization + prompt design
 │   ├── 03_nano4b.ipynb               # Nano 4B zero/few-shot (laptop)
@@ -98,6 +97,10 @@ To rerun the experiments, install Ollama, pull the models (`ollama pull nemotron
 
 Python · pandas · scikit-learn · XGBoost · Ollama · NVIDIA Nemotron Nano (4B, 30B-A3B) · Jupyter
 
+## Author
+
+**Javi Brito** ([@itsjavi16](https://github.com/itsjavi16)), FDS Emerge Fellowship, Summer 2026.
+
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).
