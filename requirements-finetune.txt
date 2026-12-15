@@ -1,11 +1,16 @@
-# Extra dependencies for notebooks/06_finetune_lora.ipynb only (GPU workstation).
-# Install on top of requirements.txt:  pip install -r requirements-finetune.txt
-# Install a CUDA build of PyTorch first: https://pytorch.org/get-started/locally/
-python-dotenv
-transformers>=4.40.0
-peft>=0.10.0
-trl>=0.8.0
-accelerate>=0.29.0
-einops
-causal-conv1d>=1.2.0
-mamba-ssm>=2.0.0
+# Extra dependencies for notebooks/06_finetune_lora.ipynb (LoRA fine-tuning of Nemotron Nano 4B).
+# Full instructions: setup.md, Step 7.
+#
+# 1. Install a CUDA build of PyTorch FIRST, from https://pytorch.org/get-started/locally/
+#    (RTX 50-series GPUs need a CUDA 12.8 or newer build)
+# 2. Then: pip install -r requirements.txt -r requirements-finetune.txt
+#
+# Tested with transformers 5.27, trl 1.20, peft 0.22. These versions include native
+# NemotronH (Mamba-2 hybrid) support, so mamba-ssm / causal-conv1d are optional
+# speed-ups (Linux/WSL2 only), not requirements.
+transformers>=5.0
+trl>=1.0
+peft>=0.17
+accelerate>=1.0
+datasets>=3.0
+python-dotenv>=1.0

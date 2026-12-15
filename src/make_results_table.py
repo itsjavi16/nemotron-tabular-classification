@@ -30,6 +30,10 @@ LLM_RUNS = {
     "Nano 30B few-shot (reasoning on)": "week4_fewshot_raw.csv",
     "Nano 30B zero-shot (reasoning off)": "week4_nothink_raw.csv",
 }
+# Added automatically once notebooks/06_finetune_lora.ipynb has been run
+OPTIONAL_LLM_RUNS = {
+    "Nano 4B fine-tuned (LoRA)": "finetune_raw.csv",
+}
 BASELINES = ["Random Forest", "XGBoost"]
 
 
@@ -49,7 +53,9 @@ def main() -> None:
     y_true = base["true_label"].values
     preds = {name: base[name].values for name in BASELINES}
     latency = {name: None for name in BASELINES}
-    for name, fname in LLM_RUNS.items():
+    runs = dict(LLM_RUNS)
+    runs.update({k: v for k, v in OPTIONAL_LLM_RUNS.items() if (RESULTS / v).exists()})
+    for name, fname in runs.items():
         df = pd.read_csv(RESULTS / fname)
         if not (df["true_label"].values == y_true).all():
             raise ValueError(f"{fname} is not aligned with the baseline test split")

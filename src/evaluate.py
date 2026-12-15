@@ -26,7 +26,7 @@ def wilson_ci(correct: int, n: int, z: float = 1.96) -> tuple:
     denom = 1 + z**2 / n
     centre = (p + z**2 / (2 * n)) / denom
     half = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / denom
-    return (centre - half, centre + half)
+    return (max(0.0, centre - half), min(1.0, centre + half))
 
 
 def evaluate_predictions(y_true, y_pred) -> dict:

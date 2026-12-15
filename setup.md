@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | Local laptop | RTX 4060 Laptop | 8 GB | 32 GB | Nemotron Nano 4B experiments |
 | FDS workstation | RTX 5000 Ada | 32 GB | 128 GB | Nemotron Nano 30B experiments |
+| Desktop (fine-tuning) | RTX 5060 Ti | 16 GB | 32 GB | LoRA fine-tuning of Nano 4B (notebook 06) |
 
 ---
 
@@ -96,17 +97,96 @@ ds = load_dataset("nvidia/Nemotron-Personas-USA")
 
 ## Step 7 — (Optional) Fine-tuning setup
 
-Only needed for `06_finetune_lora.ipynb` on the FDS workstation:
+Only needed for `06_finetune_lora.ipynb`. It needs an NVIDIA GPU with **16 GB+ VRAM** (the model alone is about 8 GB in BF16), about **10 GB of free disk** for the model download, and a Hugging Face account.
 
-```bash
-pip install -r requirements-finetune.txt
+There are two ways to set it up. **Start with Option A.** Option B is only worth it if training turns out too slow.
+
+### Option A — Windows with Anaconda (simplest)
+
+The model's Mamba layers run on a pure-PyTorch path here. It is slower than the Linux kernels, but it gives the same results.
+
+**1. Update the NVIDIA driver.** Install the latest Game Ready or Studio driver from the NVIDIA app or nvidia.com, then restart. Check it in a terminal:
+
+```
+nvidia-smi
 ```
 
-Create a file called `.env` in the repo root (it is gitignored, never commit it):
+The top-right of the table should show `CUDA Version: 12.8` or higher.
+
+**2. Create a separate environment** in **Anaconda Prompt**, so the experiment environment stays untouched:
 
 ```
-HF_TOKEN=hf_your_token_here
+conda create -n nemotron-ft python=3.11 -y
+conda activate nemotron-ft
 ```
+
+**3. Install PyTorch with CUDA.** Go to https://pytorch.org/get-started/locally/, choose *Stable · Windows · Pip · Python* and the **newest CUDA version listed** (RTX 50-series cards need CUDA 12.8 or newer), then run the command it shows. It looks like:
+
+```
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+```
+
+Plain `pip install torch` on Windows installs a CPU-only build. Use the command from the website.
+
+**4. Check that PyTorch sees the GPU:**
+
+```
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0), torch.cuda.get_arch_list())"
+```
+
+You want `True`, your GPU's name, and a list that includes `sm_120` (RTX 50-series) or your card's architecture.
+
+**5. Install the rest**, from the repo folder:
+
+```
+cd /d "path\to\nemotron-tabular-classification"
+pip install -r requirements.txt -r requirements-finetune.txt
+python -m ipykernel install --user --name nemotron-ft --display-name "Nemotron Fine-tune"
+```
+
+**6. Hugging Face access.**
+- Create a **Read** token at https://huggingface.co/settings/tokens.
+- Create `.env` in the repo root (it is gitignored, never commit it):
+  ```
+  HF_TOKEN=hf_your_token_here
+  ```
+- While signed in, open https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 and accept the license if the page asks.
+
+**7. Run the notebook.** Open `notebooks/06_finetune_lora.ipynb` in VS Code, pick the **Nemotron Fine-tune** kernel, and run the cells in order. Section 1 checks everything above and marks problems with ✗. The first run downloads about 8 GB into `C:\Users\<you>\.cache\huggingface`.
+
+### Option B — WSL2 (Linux inside Windows, faster)
+
+Linux can use the optional `mamba-ssm` / `causal-conv1d` CUDA kernels, which speed up the 21 Mamba layers.
+
+1. In **PowerShell as administrator**: `wsl --install -d Ubuntu`, restart, and create a Linux user when Ubuntu opens. The Windows NVIDIA driver from Option A step 1 is all WSL2 needs. Do **not** install a Linux GPU driver inside Ubuntu.
+2. In Ubuntu, check the GPU is visible: `nvidia-smi`
+3. Install Miniconda, then clone the repo **inside Linux** (not under `/mnt/c`, which is slow and collides with OneDrive):
+   ```bash
+   wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh && bash Miniconda3-latest-Linux-x86_64.sh
+   # close and reopen the Ubuntu terminal, then:
+   git clone https://github.com/itsjavi16/nemotron-tabular-classification.git ~/nemotron-tabular-classification
+   cd ~/nemotron-tabular-classification
+   cp -r "/mnt/c/path/to/your/windows/copy/data" .   # train/test split
+   cp "/mnt/c/path/to/your/windows/copy/.env" .     # HF token
+   ```
+4. Create the environment. On Linux, plain `pip install torch` already includes CUDA:
+   ```bash
+   conda create -n nemotron-ft python=3.11 -y && conda activate nemotron-ft
+   pip install torch
+   pip install -r requirements.txt -r requirements-finetune.txt
+   ```
+5. Optional fast kernels. These compile against your CUDA setup and can take a while. If they fail, skip them: the notebook still works.
+   ```bash
+   pip install causal-conv1d mamba-ssm --no-build-isolation
+   ```
+6. Open the folder from VS Code with the **WSL** extension (`code .` inside Ubuntu), pick the `nemotron-ft` interpreter, and run the notebook.
+
+### What the notebook produces
+
+- `models/nano4b-lora-education/`: the LoRA adapter (gitignored)
+- `results/finetune_loss.png`: training and validation loss
+- `results/finetune_raw.csv`: per-row predictions on the 615 test rows
+- An updated `results/summary_table.csv` and headline chart that include the fine-tuned model
 
 ---
 
