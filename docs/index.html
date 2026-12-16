@@ -299,13 +299,13 @@
     <h2 id="method-h">How it was done</h2>
     <p>The data is <a href="https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA">Nemotron-Personas-USA</a>, a synthetic, census-grounded dataset. I sampled 5,000 adults, kept occupations with at least 20 people, and split the remaining 3,075 rows 80/20 into 2,460 training and 615 test rows.</p>
     <p>Random Forest and XGBoost were trained on the five label-encoded fields. Each row was turned into one sentence and sent to Nemotron Nano through Ollama: zero-shot, with five fixed examples, and, for the 30B model, with reasoning turned off. The 4B model was also LoRA fine-tuned on 1,000 balanced training rows, with adapters on its attention, MLP and Mamba layers.</p>
-    <p>Notebooks, code and the full write-up are on <a href="https://github.com/itsjavi16/nemotron-tabular-classification">GitHub</a>.</p>
+    <p>This was my project for the six-week FDS-Emerge summer fellowship in NC State's <a href="https://grad.ncsu.edu/programs/foundations-of-data-science">M.S. in Foundations of Data Science</a>. Notebooks, code and the full write-up are on <a href="https://github.com/itsjavi16/nemotron-tabular-classification">GitHub</a>.</p>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">Javi Brito, FDS Emerge Fellowship, Summer 2026. Synthetic data: the results describe the Nemotron-Personas-USA distribution, not real people.</div>
+  <div class="wrap">Javi Brito, M.S. in Foundations of Data Science, NC State University. Built during the FDS-Emerge summer fellowship, 2026. Synthetic data: the results describe the Nemotron-Personas-USA distribution, not real people.</div>
 </footer>
 
 <script>

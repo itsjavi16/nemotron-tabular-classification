@@ -4,7 +4,7 @@
 
 This project compares NVIDIA's **Nemotron Nano** models (4B and 30B-A3B), run locally with [Ollama](https://ollama.com), against Random Forest and XGBoost on a binary tabular task: predicting whether a person is college-educated from five demographic fields in [`nvidia/Nemotron-Personas-USA`](https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA).
 
-Built over a 6-week summer fellowship (FDS Emerge, 2026).
+Built during the six-week FDS-Emerge summer fellowship (2026) of the [M.S. in Foundations of Data Science](https://grad.ncsu.edu/programs/foundations-of-data-science) at NC State University.
 
 **Interactive results:** https://itsjavi16.github.io/nemotron-tabular-classification/
 
@@ -131,7 +131,7 @@ Python · pandas · scikit-learn · XGBoost · Ollama · Streamlit · Plotly · 
 
 ## Author
 
-**Javi Brito** ([@itsjavi16](https://github.com/itsjavi16)), FDS Emerge Fellowship, Summer 2026.
+**Javi Brito** ([@itsjavi16](https://github.com/itsjavi16)), M.S. in Foundations of Data Science, NC State University. FDS-Emerge summer fellowship, 2026.
 
 ## License
 

@@ -109,7 +109,7 @@ with st.sidebar:
         "in the synthetic [Nemotron-Personas-USA](https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA) dataset."
     )
     st.markdown(f"[Code and full write-up on GitHub]({REPO_URL})")
-    st.caption("Javi Brito · FDS Emerge Fellowship, Summer 2026")
+    st.caption("Javi Brito, M.S. in Foundations of Data Science, NC State University. FDS-Emerge summer fellowship, 2026.")
 
 st.title("Nemotron Nano vs. classical ML on tabular data")
 st.caption("615 held-out test people · every model scored on the same rows · unparsed LLM answers count as wrong")
