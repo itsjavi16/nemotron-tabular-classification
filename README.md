@@ -6,6 +6,8 @@ This project compares NVIDIA's **Nemotron Nano** models (4B and 30B-A3B), run lo
 
 Built over a 6-week summer fellowship (FDS Emerge, 2026).
 
+**Interactive results:** https://itsjavi16.github.io/nemotron-tabular-classification/
+
 ![Accuracy with 95% confidence intervals](results/headline_accuracy.png)
 
 ## Key findings
@@ -38,9 +40,11 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 - **Hardware.** 4B ran on an RTX 4060 laptop (8 GB). 30B (MoE, 3B active parameters, Q4_K_M) ran on an RTX 5000 Ada workstation (32 GB). LoRA fine-tuning ran on an RTX 5060 Ti desktop (16 GB).
 - \* **Fine-tuned speed.** The fine-tuned model runs in Hugging Face `transformers` rather than Ollama and outputs one label with no reasoning, so its time per row isn't directly comparable with the prompted runs.
 
-## Interactive app
+## Interactive site and app
 
-`app/streamlit_app.py` is a Streamlit app with three tabs:
+The [project site](https://itsjavi16.github.io/nemotron-tabular-classification/) (`docs/`, served by GitHub Pages) shows the results, lets you explore every model's predictions, and scores new people with the trained XGBoost model directly in the browser. Rebuild its data with `python -m src.build_site`.
+
+For live Nemotron answers, `app/streamlit_app.py` is a Streamlit app with three tabs:
 
 - **Overview:** the results chart with hover details, and the key findings.
 - **Explore the predictions:** accuracy by age and by occupation for every model, and a browser of the people where two models disagree.
@@ -76,6 +80,7 @@ The live Nemotron answers need Ollama with `nemotron-3-nano:4b` and/or `nemotron
 │   ├── 04_nano30b.ipynb              # Nano 30B zero/few-shot/no-reasoning (workstation)
 │   ├── 05_error_analysis.ipynb       # agreement, attribution, manager experiment
 │   └── 06_finetune_lora.ipynb        # LoRA fine-tuning of 4B
+├── docs/                             # GitHub Pages site (index.html + generated data.js)
 ├── app/
 │   ├── streamlit_app.py              # interactive results + live demo
 │   ├── live.py                       # XGBoost scoring and Ollama client for the app
@@ -88,7 +93,8 @@ The live Nemotron answers need Ollama with `nemotron-3-nano:4b` and/or `nemotron
 │   ├── baselines.py                  # RF + XGBoost, identical to notebook 01
 │   ├── evaluate.py                   # metrics, confidence intervals, McNemar
 │   ├── make_results_table.py         # rebuild results table + headline chart
-│   └── export_app_assets.py          # rebuild app/assets from data/ and results/
+│   ├── export_app_assets.py          # rebuild app/assets from data/ and results/
+│   └── build_site.py                 # rebuild docs/data.js for the site
 ├── results/                          # raw predictions, metrics, figures
 ├── data/                             # train/test split (gitignored, created by 01)
 ├── requirements.txt                  # everything for the notebooks and the app
@@ -121,7 +127,7 @@ To rerun the experiments, install Ollama, pull the models (`ollama pull nemotron
 
 ## Tech stack
 
-Python · pandas · scikit-learn · XGBoost · Ollama · Streamlit · Plotly · Hugging Face Transformers · PEFT (LoRA) · TRL · NVIDIA Nemotron Nano (4B, 30B-A3B) · Jupyter
+Python · pandas · scikit-learn · XGBoost · Ollama · Streamlit · Plotly · GitHub Pages · Hugging Face Transformers · PEFT (LoRA) · TRL · NVIDIA Nemotron Nano (4B, 30B-A3B) · Jupyter
 
 ## Author
 

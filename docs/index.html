@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a small LLM match XGBoost on tabular data? · Nemotron Nano study</title>
+<meta name="description" content="NVIDIA Nemotron Nano (4B, 30B) vs. Random Forest and XGBoost on a tabular classification task: results, interactive explorer, and live XGBoost demo.">
+<meta property="og:title" content="Can a small LLM match XGBoost on tabular data?">
+<meta property="og:description" content="Nemotron Nano 30B, given only a prompt, matched an XGBoost model trained on 2,460 rows. Explore the results.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3/plotly.min.js"></script>
+<script src="data.js"></script>
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #1f2430;
+    --ink-2: #5b6475;
+    --surface: #f1f4f8;
+    --rule: #d5dbe4;
+    --prompted: #257de0;
+    --finetuned: #00b894;
+    --classical: #f47230;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --measure: 68ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--sans); }
+  a { color: var(--prompted); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--prompted); outline-offset: 2px; border-radius: 2px; }
+
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+  .nav .wrap { display: flex; align-items: center; gap: 28px; height: 52px; }
+  .nav strong { font-weight: 600; font-size: 15px; margin-right: auto; }
+  .nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
+  .nav a:hover { color: var(--ink); }
+
+  /* type scale (1.25) */
+  h1 { font-size: 44px; line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 20px; max-width: 22ch; }
+  h2 { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 12px; }
+  h3 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 36px 0 8px; }
+  p { margin: 0 0 16px; max-width: var(--measure); }
+  .lede { font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 60ch; }
+  .small { font-size: 14px; color: var(--ink-2); }
+  section { padding: 72px 0; border-top: 1px solid var(--rule); }
+  section:first-of-type { border-top: 0; }
+
+  /* hero: row -> sentence -> verdicts */
+  .hero { padding: 64px 0 56px; }
+  .transform { margin-top: 36px; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+  .transform .step { padding: 18px 22px; }
+  .transform .step + .step { border-top: 1px solid var(--rule); }
+  .step-label { font-size: 14px; color: var(--ink-2); margin-bottom: 8px; }
+  .row-table { border-collapse: collapse; font-family: var(--mono); font-size: 14px; width: 100%; }
+  .row-table th { text-align: left; font-weight: 400; color: var(--ink-2); padding: 0 16px 6px 0; border-bottom: 1px solid var(--rule); }
+  .row-table td { padding: 8px 16px 0 0; white-space: nowrap; }
+  .row-scroll { overflow-x: auto; }
+  .sentence { font-family: var(--mono); font-size: 16px; background: var(--surface); padding: 14px 16px; border-radius: 6px; margin: 0; }
+  .verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px; }
+  .verdict { display: flex; align-items: baseline; gap: 10px; }
+  .verdict .swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; transform: translateY(1px); }
+  .verdict .who { color: var(--ink-2); font-size: 15px; }
+  .verdict .what { font-weight: 600; }
+  .verdict .mark { font-size: 15px; }
+  .truth-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--rule); }
+
+  button, select, input { font: inherit; color: inherit; }
+  .btn { background: var(--ink); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; font-size: 15px; font-weight: 500; }
+  .btn:hover { background: #343b4b; }
+  .btn.quiet { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+  .btn.quiet:hover { border-color: var(--ink-2); }
+
+  /* results */
+  .chart { width: 100%; }
+  .hscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .hscroll > .chart { min-width: 680px; }
+  .nav strong { white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 20px 0 4px; font-size: 15px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .findings { margin: 32px 0 0; padding: 0; list-style: none; max-width: var(--measure); }
+  .findings li { padding: 14px 0; border-top: 1px solid var(--rule); }
+  .findings li:last-child { border-bottom: 1px solid var(--rule); }
+  .findings b { font-weight: 600; }
+
+  details { margin-top: 28px; }
+  summary { cursor: pointer; font-weight: 500; }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table.data { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+  table.data th { text-align: left; font-weight: 500; color: var(--ink-2); padding: 8px 12px 8px 0; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+  table.data td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.data td.num, table.data th.num { text-align: right; }
+
+  /* explore */
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; margin: 18px 0 8px; }
+  .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-2); }
+  .field select, .field input[type=number] { font-size: 15px; color: var(--ink); padding: 7px 10px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; min-width: 120px; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px 5px 10px; font-size: 14px; cursor: pointer; user-select: none; background: #fff; }
+  .toggle input { accent-color: var(--ink); margin: 0; }
+  .toggle i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .seg label { padding: 7px 12px; font-size: 14px; cursor: pointer; color: var(--ink); border-left: 1px solid var(--rule); }
+  .seg label:first-child { border-left: 0; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg input:checked + span { font-weight: 600; }
+  .seg label:has(input:checked) { background: var(--surface); }
+  .seg label:has(input:focus-visible) { outline: 3px solid var(--prompted); outline-offset: -3px; }
+  .scroll-box { max-height: 360px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 6px; padding: 0 12px; }
+  .ok { color: #0b7d63; } .bad { color: #b3471b; }
+
+  /* try it */
+  .form { display: grid; grid-template-columns: 110px 140px 170px 1fr 100px; gap: 14px; margin: 18px 0 20px; }
+  .form .field select, .form .field input { width: 100%; min-width: 0; }
+  .result { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; }
+  .prob { font-size: 34px; font-weight: 600; line-height: 1.1; margin: 4px 0 10px; }
+  .bar { position: relative; height: 12px; background: var(--surface); border-radius: 6px; overflow: hidden; }
+  .bar b { position: absolute; inset: 0 auto 0 0; background: var(--classical); border-radius: 6px; transition: width .25s ease; }
+  @media (prefers-reduced-motion: reduce) { .bar b { transition: none; } }
+  .bar-scale { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .note { background: var(--surface); border-radius: 8px; padding: 16px 18px; font-size: 15px; }
+  .note p { margin: 0 0 8px; }
+  .note p:last-child { margin: 0; }
+  code { font-family: var(--mono); font-size: 0.9em; background: var(--surface); padding: 1px 5px; border-radius: 4px; }
+  .note code { background: #fff; }
+
+  footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; font-size: 15px; color: var(--ink-2); }
+
+  @media (max-width: 480px) { .nav strong { display: none; } .nav .wrap { justify-content: flex-end; } }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 25px; }
+    .lede { font-size: 18px; }
+    section { padding: 52px 0; }
+    .nav .wrap { gap: 18px; }
+    .nav a { white-space: nowrap; }
+    .nav a.hide-sm { display: none; }
+    .form { grid-template-columns: 1fr 1fr; }
+    .form .occ { grid-column: 1 / -1; }
+    .result { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <strong>Nemotron Nano vs. XGBoost</strong>
+    <a href="#results">Results</a>
+    <a href="#explore" class="hide-sm">Explore</a>
+    <a href="#try">Try it</a>
+    <a href="https://github.com/itsjavi16/nemotron-tabular-classification">GitHub</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="title">
+    <h1 id="title">A 30B LLM, given only a prompt, matched an XGBoost model trained on 2,460 rows.</h1>
+    <p class="lede">I tested whether NVIDIA's Nemotron Nano models can predict if a person is college-educated from five demographic fields, with no training, and how they compare with Random Forest and XGBoost. Every model was scored on the same 615 held-out people.</p>
+
+    <div class="transform" aria-live="polite">
+      <div class="step">
+        <div class="step-label">One row of the dataset</div>
+        <div class="row-scroll">
+          <table class="row-table">
+            <thead><tr><th>age</th><th>sex</th><th>marital_status</th><th>occupation</th><th>state</th></tr></thead>
+            <tbody><tr id="hero-row"></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-label">What the LLM reads</div>
+        <p class="sentence" id="hero-sentence"></p>
+      </div>
+      <div class="step">
+        <div class="step-label">What each model predicted</div>
+        <div class="verdicts" id="hero-verdicts"></div>
+        <div class="truth-line">
+          <span id="hero-truth"></span>
+          <button class="btn quiet" id="hero-next" type="button">Show another person</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" aria-labelledby="results-h">
+    <h2 id="results-h">Results</h2>
+    <p>Accuracy on the 615 test people. The grey bars are 95% confidence intervals: where they overlap this much, the difference could be chance. Answers an LLM didn't finish count as wrong.</p>
+    <div class="legend" aria-hidden="true">
+      <span><i style="background:var(--prompted)"></i>Nemotron Nano, prompted only</span>
+      <span><i style="background:var(--finetuned)"></i>Nemotron 4B, LoRA fine-tuned on 1,000 rows</span>
+      <span><i style="background:var(--classical)"></i>Classical ML, trained on 2,460 rows</span>
+    </div>
+    <div id="chart-results" class="chart" role="img" aria-label="Dot plot of test accuracy with 95% confidence intervals for eight models, from 62.4% to 73.5%."></div>
+
+    <ul class="findings">
+      <li><b>The 30B model matches XGBoost without training.</b> 73.5% vs. 70.9%. A paired test on the same rows gives p = 0.16, so the honest reading is that they're on par.</li>
+      <li><b>Examples help the small model and hurt the large one.</b> Five labelled examples in the prompt lift the 4B model from 64.4% to 70.4%, but drop the 30B model to 62.4%: its reasoning gets about five times longer and 52 answers come back unusable.</li>
+      <li><b>Reasoning didn't buy accuracy.</b> With reasoning turned off, the 30B model is just as accurate (73.5% vs. 73.0%) and about 15% faster.</li>
+      <li><b>Fine-tuning closes most of the gap.</b> 13.5 minutes of LoRA fine-tuning on a 16 GB RTX 5060 Ti takes the 4B model from 64.4% to 71.2%, statistically tied with the 30B.</li>
+      <li><b>The cost is speed.</b> XGBoost answers in under a millisecond. Prompted Nemotron takes 3–4 seconds per person; the fine-tuned 4B about 0.2 seconds.</li>
+    </ul>
+
+    <details>
+      <summary>Full results table</summary>
+      <div class="table-wrap"><table class="data" id="results-table"></table></div>
+      <p class="small" style="margin-top:10px">p vs. XGBoost: exact McNemar test on the 615 paired predictions. Time per row for the fine-tuned model is measured in Hugging Face Transformers, the prompted models in Ollama.</p>
+    </details>
+  </section>
+
+  <section id="explore" aria-labelledby="explore-h">
+    <h2 id="explore-h">Explore the predictions</h2>
+    <p>Where does each model get it right? Each cell is a model's accuracy within one group of people. Hover for counts.</p>
+    <div class="controls">
+      <div class="field" style="flex:1 1 100%">
+        <span id="toggles-label">Models shown</span>
+        <div class="toggles" id="model-toggles" role="group" aria-labelledby="toggles-label"></div>
+      </div>
+    </div>
+
+    <h3>By age</h3>
+    <p class="small">Each row shows how many test people fall in that age group and how many of them are college-educated.</p>
+    <div class="hscroll"><div id="heat-age" class="chart"></div></div>
+
+    <h3>By occupation</h3>
+    <p class="small">The percentage after each job is the share of its test people with a college degree, sorted from highest to lowest. Jobs near 50% are hard for every model: the five fields simply don't decide the answer.</p>
+    <div class="controls">
+      <label class="field">Occupations with at least
+        <select id="min-n">
+          <option value="8">8 test people</option>
+          <option value="12" selected>12 test people</option>
+          <option value="16">16 test people</option>
+          <option value="20">20 test people</option>
+        </select>
+      </label>
+    </div>
+    <div class="hscroll"><div id="heat-occ" class="chart"></div></div>
+
+    <h3>Where two models disagree</h3>
+    <div class="controls">
+      <label class="field">Model A <select id="dis-a"></select></label>
+      <label class="field">Model B <select id="dis-b"></select></label>
+      <div class="field">
+        <span id="dis-filter-label">Show people where</span>
+        <div class="seg" role="radiogroup" aria-labelledby="dis-filter-label">
+          <label><input type="radio" name="dis" value="a" checked><span>only A is right</span></label>
+          <label><input type="radio" name="dis" value="b"><span>only B is right</span></label>
+          <label><input type="radio" name="dis" value="none"><span>both are wrong</span></label>
+        </div>
+      </div>
+    </div>
+    <p class="small" id="dis-count"></p>
+    <div class="scroll-box"><table class="data" id="dis-table"></table></div>
+  </section>
+
+  <section id="try" aria-labelledby="try-h">
+    <h2 id="try-h">Try it</h2>
+    <p>Describe a person and the trained XGBoost model scores them right here in your browser. Load someone from the test set to also see what every model predicted for them in the experiment.</p>
+    <div class="form">
+      <label class="field">Age <input type="number" id="f-age" min="18" max="91" value="50"></label>
+      <label class="field">Sex <select id="f-sex"></select></label>
+      <label class="field">Marital status <select id="f-marital"></select></label>
+      <label class="field occ">Occupation <select id="f-occupation"></select></label>
+      <label class="field">State <select id="f-state"></select></label>
+    </div>
+    <button class="btn quiet" id="try-random" type="button">Load a person from the test set</button>
+    <p class="sentence" id="try-sentence" style="margin-top:20px"></p>
+
+    <div class="result">
+      <div>
+        <h3 style="margin-top:0">XGBoost</h3>
+        <div class="prob" id="try-prob"></div>
+        <div class="bar" aria-hidden="true"><b id="try-bar"></b></div>
+        <div class="bar-scale" aria-hidden="true"><span>not college</span><span>50%</span><span>college</span></div>
+        <div id="try-saved"></div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Nemotron</h3>
+        <div class="note">
+          <p>Nemotron needs a GPU, so it can't run on this page. Its saved predictions appear on the left when you load a person from the test set.</p>
+          <p>To ask Nemotron 4B and 30B live and watch their reasoning, run the Streamlit app from the repo on a machine with <a href="https://ollama.com">Ollama</a>: <code>streamlit run app/streamlit_app.py</code></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="method-h">
+    <h2 id="method-h">How it was done</h2>
+    <p>The data is <a href="https://huggingface.co/datasets/nvidia/Nemotron-Personas-USA">Nemotron-Personas-USA</a>, a synthetic, census-grounded dataset. I sampled 5,000 adults, kept occupations with at least 20 people, and split the remaining 3,075 rows 80/20 into 2,460 training and 615 test rows.</p>
+    <p>Random Forest and XGBoost were trained on the five label-encoded fields. Each row was turned into one sentence and sent to Nemotron Nano through Ollama: zero-shot, with five fixed examples, and, for the 30B model, with reasoning turned off. The 4B model was also LoRA fine-tuned on 1,000 balanced training rows, with adapters on its attention, MLP and Mamba layers.</p>
+    <p>Notebooks, code and the full write-up are on <a href="https://github.com/itsjavi16/nemotron-tabular-classification">GitHub</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Javi Brito, FDS Emerge Fellowship, Summer 2026. Synthetic data: the results describe the Nemotron-Personas-USA distribution, not real people.</div>
+</footer>
+
+<script>
+(() => {
+  const D = window.SITE_DATA;
+  const P = D.people;
+  const N = P.age.length;
+  const C = { prompted: "#257de0", finetuned: "#00b894", classical: "#f47230", ink: "#1f2430", ink2: "#5b6475", rule: "#d5dbe4", grid: "#e8ecf1" };
+  const CLASSICAL = new Set(["Random Forest", "XGBoost"]);
+  const FINETUNED = new Set(["Nano 4B fine-tuned (LoRA)"]);
+  const SHORT = {
+    "Nano 30B zero-shot (reasoning off)": "30B, no reasoning",
+    "Nano 30B zero-shot (reasoning on)": "30B, reasoning",
+    "Nano 30B few-shot (reasoning on)": "30B, few-shot",
+    "Nano 4B fine-tuned (LoRA)": "4B, fine-tuned",
+    "Nano 4B few-shot": "4B, few-shot",
+    "Nano 4B zero-shot": "4B, zero-shot",
+    "XGBoost": "XGBoost",
+    "Random Forest": "Random Forest",
+  };
+  const colorOf = m => CLASSICAL.has(m) ? C.classical : FINETUNED.has(m) ? C.finetuned : C.prompted;
+  const pretty = s => String(s).replaceAll("_", " ");
+  const label = v => v === 1 ? "college" : v === 0 ? "not college" : "no answer";
+  const pct = (v, d = 1) => (v * 100).toFixed(d) + "%";
+  const cat = (c, i) => D.categories[c][i];
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const plotCfg = { displayModeBar: false, responsive: true };
+  const font = { family: "IBM Plex Sans, system-ui, sans-serif", color: C.ink, size: 14 };
+
+  // ---- people ----
+  const person = i => ({
+    age: P.age[i], sex: cat("sex", P.sex[i]), marital_status: cat("marital_status", P.marital_status[i]),
+    occupation: cat("occupation", P.occupation[i]), state: cat("state", P.state[i]),
+  });
+  // Same sentence the models saw (src/serialize.py)
+  const sentence = p => `A ${p.age}-year-old ${String(p.sex).toLowerCase()}, ${pretty(p.marital_status)}, working as a ${pretty(p.occupation)}. Located in ${p.state}.`;
+  const right = (m, i) => P.preds[m][i] === P.truth[i];
+
+  // ---- XGBoost in the browser (trees exported by src/build_site.py) ----
+  function xgbProb(p) {
+    const x = D.features.map(f => f === "age" ? Number(p.age) : D.categories[f].indexOf(p[f]));
+    let margin = D.xgb.base_margin;
+    for (const t of D.xgb.trees) {
+      let n = 0;
+      while (t.l[n] !== -1) n = x[t.f[n]] < t.c[n] ? t.l[n] : t.r[n];
+      margin += t.c[n];
+    }
+    return 1 / (1 + Math.exp(-margin));
+  }
+
+  // ---- hero ----
+  const HERO_MODELS = ["Nano 30B zero-shot (reasoning off)", "Nano 4B fine-tuned (LoRA)", "XGBoost"];
+  let heroIdx = 54;
+  function renderHero() {
+    const p = person(heroIdx);
+    document.getElementById("hero-row").innerHTML =
+      [p.age, p.sex, p.marital_status, p.occupation, p.state].map(v => `<td>${esc(v)}</td>`).join("");
+    document.getElementById("hero-sentence").textContent = sentence(p);
+    document.getElementById("hero-verdicts").innerHTML = HERO_MODELS.map(m => {
+      const ok = right(m, heroIdx);
+      return `<div class="verdict"><span class="swatch" style="background:${colorOf(m)}"></span>
+        <span><span class="who">${SHORT[m]}</span><br><span class="what">${label(P.preds[m][heroIdx])}</span>
+        <span class="mark ${ok ? "ok" : "bad"}">${ok ? "✓ right" : "✗ wrong"}</span></span></div>`;
+    }).join("");
+    const nRight = D.models.filter(m => right(m, heroIdx)).length;
+    document.getElementById("hero-truth").innerHTML =
+      `Actually: <b>${label(P.truth[heroIdx])}</b>. ${nRight} of ${D.models.length} models got this person right.`;
+  }
+  document.getElementById("hero-next").addEventListener("click", () => {
+    let next; do { next = Math.floor(Math.random() * N); } while (next === heroIdx);
+    heroIdx = next; renderHero();
+  });
+
+  // ---- results chart + table ----
+  function renderResults() {
+    const rows = [...D.summary].sort((a, b) => a.accuracy - b.accuracy);
+    const narrow = window.innerWidth < 700;
+    const name = m => narrow ? SHORT[m] : m;
+    const y = rows.map(r => name(r.model));
+    const traces = [{
+      type: "scatter", mode: "lines", hoverinfo: "skip", showlegend: false,
+      x: rows.flatMap(r => [r.lo, r.hi, null]), y: rows.flatMap(r => [name(r.model), name(r.model), null]),
+      line: { color: "#a3acb9", width: 3 },
+    }, {
+      type: "scatter", mode: "markers", showlegend: false, x: rows.map(r => r.accuracy), y,
+      marker: { size: 15, color: rows.map(r => colorOf(r.model)), line: { color: "#fff", width: 2 } },
+      customdata: rows.map(r => [pct(r.lo), pct(r.hi), r.f1.toFixed(3), r.unparsed, r.ms == null ? "< 1 ms" : (r.ms / 1000).toFixed(1) + " s"]),
+      text: rows.map(r => r.model),
+      hovertemplate: "<b>%{text}</b><br>Accuracy %{x:.1%} (95% CI %{customdata[0]}–%{customdata[1]})<br>Macro F1 %{customdata[2]}, unfinished answers %{customdata[3]}<br>Time per person %{customdata[4]}<extra></extra>",
+    }, {
+      type: "scatter", mode: "text", showlegend: false, hoverinfo: "skip",
+      x: rows.map(r => r.hi + 0.005), y, text: rows.map(r => pct(r.accuracy)),
+      textposition: "middle right", textfont: { ...font, size: 14 },
+    }];
+    Plotly.newPlot("chart-results", traces, {
+      height: 400, margin: { l: narrow ? 125 : 250, r: narrow ? 48 : 30, t: 10, b: 50 }, font, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+      xaxis: { range: [narrow ? 0.55 : 0.5, narrow ? 0.86 : 0.82], tickformat: ".0%", nticks: narrow ? 5 : 8, gridcolor: C.grid, zeroline: false, fixedrange: true,
+               title: { text: "Test accuracy", font: { size: 13, color: C.ink2 } } },
+      yaxis: { fixedrange: true, ticksuffix: "  " },
+      hoverlabel: { bgcolor: "#fff", bordercolor: C.rule, font: { ...font, size: 13 } },
+    }, plotCfg);
+
+    const tr = [...D.summary].sort((a, b) => b.accuracy - a.accuracy).map(r => `<tr>
+      <td>${esc(r.model)}</td><td class="num">${pct(r.accuracy)}</td><td class="num">${pct(r.lo)}–${pct(r.hi)}</td>
+      <td class="num">${r.f1.toFixed(3)}</td><td class="num">${r.unparsed}</td>
+      <td class="num">${r.ms == null ? "< 1 ms" : (r.ms / 1000).toFixed(1) + " s"}</td>
+      <td class="num">${r.p_vs_xgb == null ? "–" : r.p_vs_xgb < 0.001 ? "< 0.001" : r.p_vs_xgb.toFixed(3)}</td></tr>`).join("");
+    document.getElementById("results-table").innerHTML = `<thead><tr><th>Model</th><th class="num">Accuracy</th>
+      <th class="num">95% CI</th><th class="num">Macro F1</th><th class="num">Unfinished</th><th class="num">Time / person</th>
+      <th class="num">p vs. XGBoost</th></tr></thead><tbody>${tr}</tbody>`;
+  }
+
+  // ---- explore: heatmaps ----
+  const shown = new Set(D.models);
+  const toggles = document.getElementById("model-toggles");
+  toggles.innerHTML = D.models.map((m, k) => `<label class="toggle"><input type="checkbox" data-m="${k}" checked>
+    <i style="background:${colorOf(m)}"></i>${SHORT[m]}</label>`).join("");
+  toggles.addEventListener("change", e => {
+    const m = D.models[+e.target.dataset.m];
+    e.target.checked ? shown.add(m) : shown.delete(m);
+    if (shown.size === 0) { shown.add(m); e.target.checked = true; return; }
+    renderHeatmaps();
+  });
+
+  function heatmap(el, groups, labels, height) {
+    const cols = D.models.filter(m => shown.has(m));
+    const z = [], hover = [], text = [];
+    groups.forEach(g => {
+      const zr = [], hr = [], tr = [];
+      cols.forEach(m => {
+        let ok = 0; g.idx.forEach(i => { if (right(m, i)) ok++; });
+        const a = ok / g.idx.length; zr.push(a); tr.push(pct(a, 0)); hr.push(`${ok} of ${g.idx.length} right`);
+      });
+      z.push(zr); hover.push(hr); text.push(tr);
+    });
+    Plotly.react(el, [{
+      type: "heatmap", z, x: cols.map(m => SHORT[m].replace(",", "").split(" ").join("<br>")), y: labels, zmin: 0.3, zmax: 1,
+      colorscale: [[0, "#cce3fd"], [0.33, "#9dc8f7"], [0.66, "#6aabf1"], [1, "#257de0"]],
+      text, texttemplate: "%{text}", textfont: { ...font, size: 13 }, xgap: 2, ygap: 2,
+      customdata: hover, hovertemplate: "%{y}<br>%{x}: %{customdata}<extra></extra>",
+      colorbar: { title: { text: "Accuracy", side: "top", font: { size: 12 } }, tickformat: ".0%", thickness: 10, len: 0.9 },
+    }], {
+      height, margin: { l: 10, r: 10, t: 76, b: 10 }, font, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+      xaxis: { side: "top", fixedrange: true, tickfont: { size: 12 }, tickangle: 0 },
+      yaxis: { autorange: "reversed", fixedrange: true, automargin: true, ticksuffix: "  " },
+      hoverlabel: { bgcolor: "#fff", bordercolor: C.rule, font: { ...font, size: 13 } },
+    }, plotCfg);
+  }
+
+  // Break a long label into lines of at most `width` characters (Plotly understands <br>)
+  function wrap(text, width) {
+    const lines = [];
+    let line = "";
+    for (const w of text.split(" ")) {
+      if (line && (line + " " + w).length > width) { lines.push(line); line = w; } else { line = line ? line + " " + w : w; }
+    }
+    lines.push(line);
+    return lines.join("<br>");
+  }
+
+  function collegeShare(idx) { return idx.filter(i => P.truth[i] === 1).length / idx.length; }
+
+  function renderHeatmaps() {
+    const bins = [[18, 29], [30, 44], [45, 59], [60, 74], [75, 200]];
+    const ageGroups = bins.map(([lo, hi]) => ({ idx: [...Array(N).keys()].filter(i => P.age[i] >= lo && P.age[i] <= hi) }));
+    const ageLabels = bins.map(([lo, hi], k) => `${hi > 120 ? "75+" : lo + "–" + hi}  (${ageGroups[k].idx.length} people, ${pct(collegeShare(ageGroups[k].idx), 0)} college)`);
+    heatmap("heat-age", ageGroups, ageLabels, 330);
+
+    const minN = +document.getElementById("min-n").value;
+    const byOcc = new Map();
+    for (let i = 0; i < N; i++) { const o = P.occupation[i]; if (!byOcc.has(o)) byOcc.set(o, []); byOcc.get(o).push(i); }
+    const occ = [...byOcc.entries()].filter(([, idx]) => idx.length >= minN)
+      .map(([o, idx]) => ({ o, idx, share: collegeShare(idx) })).sort((a, b) => b.share - a.share);
+    const occLabels = occ.map(g => wrap(`${pretty(cat("occupation", g.o))} (${pct(g.share, 0)})`, 32));
+    heatmap("heat-occ", occ, occLabels, 100 + 40 * occ.length);
+  }
+  document.getElementById("min-n").addEventListener("change", renderHeatmaps);
+
+  // ---- explore: disagreements ----
+  const disA = document.getElementById("dis-a"), disB = document.getElementById("dis-b");
+  [disA, disB].forEach(sel => sel.innerHTML = D.models.map(m => `<option>${esc(m)}</option>`).join(""));
+  disA.value = "Nano 30B zero-shot (reasoning off)"; disB.value = "XGBoost";
+  function renderDisagree() {
+    const a = disA.value, b = disB.value;
+    const mode = document.querySelector('input[name="dis"]:checked').value;
+    const idx = [...Array(N).keys()].filter(i => {
+      const ra = right(a, i), rb = right(b, i);
+      return mode === "a" ? ra && !rb : mode === "b" ? !ra && rb : !ra && !rb;
+    });
+    document.getElementById("dis-count").textContent =
+      a === b ? "Pick two different models." : `${idx.length} of ${N} people`;
+    const body = idx.map(i => `<tr><td>${esc(sentence(person(i)))}</td><td>${label(P.truth[i])}</td>
+      <td class="${right(a, i) ? "ok" : "bad"}">${label(P.preds[a][i])}</td>
+      <td class="${right(b, i) ? "ok" : "bad"}">${label(P.preds[b][i])}</td></tr>`).join("");
+    document.getElementById("dis-table").innerHTML = `<thead><tr><th>Person</th><th>Actually</th>
+      <th>A: ${esc(SHORT[a])}</th><th>B: ${esc(SHORT[b])}</th></tr></thead><tbody>${body}</tbody>`;
+  }
+  [disA, disB].forEach(s => s.addEventListener("change", renderDisagree));
+  document.querySelectorAll('input[name="dis"]').forEach(r => r.addEventListener("change", renderDisagree));
+
+  // ---- try it ----
+  const F = { age: "f-age", sex: "f-sex", marital_status: "f-marital", occupation: "f-occupation", state: "f-state" };
+  ["sex", "marital_status", "occupation", "state"].forEach(c => {
+    const opts = D.categories[c].map(v => ({ v, t: c === "state" ? v : pretty(v) }));
+    if (c === "occupation") opts.sort((p, q) => p.t.localeCompare(q.t));
+    document.getElementById(F[c]).innerHTML = opts.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join("");
+  });
+  const ageInput = document.getElementById("f-age");
+  ageInput.min = D.age_range[0]; ageInput.max = D.age_range[1];
+  let tryIdx = null;
+
+  function setForm(p) { Object.entries(F).forEach(([k, id]) => document.getElementById(id).value = p[k]); }
+  function readForm() {
+    const p = {}; Object.entries(F).forEach(([k, id]) => p[k] = document.getElementById(id).value);
+    p.age = Math.min(D.age_range[1], Math.max(D.age_range[0], parseInt(p.age, 10) || D.age_range[0]));
+    return p;
+  }
+  function renderTry() {
+    const p = readForm();
+    document.getElementById("try-sentence").textContent = sentence(p);
+    const prob = xgbProb(p);
+    document.getElementById("try-prob").textContent = `${prob >= 0.5 ? "college" : "not college"}, ${pct(prob, 0)} likely college`;
+    document.getElementById("try-bar").style.width = pct(prob, 1);
+    const saved = document.getElementById("try-saved");
+    if (tryIdx === null) { saved.innerHTML = ""; return; }
+    const rows = D.models.map(m => `<tr><td>${esc(m)}</td><td>${label(P.preds[m][tryIdx])}</td>
+      <td class="${right(m, tryIdx) ? "ok" : "bad"}">${right(m, tryIdx) ? "✓" : "✗"}</td></tr>`).join("");
+    saved.innerHTML = `<h3>In the experiment: actually ${label(P.truth[tryIdx])}</h3>
+      <table class="data"><thead><tr><th>Model</th><th>Predicted</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  Object.values(F).forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener("input", () => { tryIdx = null; renderTry(); });
+  });
+  document.getElementById("try-random").addEventListener("click", () => {
+    tryIdx = Math.floor(Math.random() * N); setForm(person(tryIdx)); renderTry();
+  });
+
+  let wasNarrow = window.innerWidth < 700;
+  window.addEventListener("resize", () => {
+    const n = window.innerWidth < 700;
+    if (n !== wasNarrow) { wasNarrow = n; renderResults(); }
+  });
+
+  // ---- go ----
+  renderHero();
+  renderResults();
+  renderHeatmaps();
+  renderDisagree();
+  tryIdx = 54; setForm(person(54)); renderTry();
+})();
+</script>
+</body>
+</html>
