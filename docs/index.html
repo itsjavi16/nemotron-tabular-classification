@@ -171,7 +171,7 @@
   .ok { color: var(--ok); } .bad { color: var(--bad); }
 
   /* try it */
-  .form { display: grid; grid-template-columns: 110px 140px 170px 1fr 100px; gap: 14px; margin: 18px 0 20px; }
+  .form { display: grid; grid-template-columns: 90px 130px 170px 1fr 240px; gap: 14px; margin: 18px 0 20px; }
   .form .field select, .form .field input { width: 100%; min-width: 0; }
   .result { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; }
   .prob { font-size: 34px; font-weight: 600; line-height: 1.1; margin: 4px 0 10px; }
@@ -198,7 +198,7 @@
     .nav a { white-space: nowrap; }
     .nav a.hide-sm { display: none; }
     .form { grid-template-columns: 1fr 1fr; }
-    .form .occ { grid-column: 1 / -1; }
+    .form .occ, .form .state { grid-column: 1 / -1; }
     .result { grid-template-columns: 1fr; gap: 28px; }
     .timeline { grid-template-columns: 1fr; gap: 28px; }
   }
@@ -355,7 +355,7 @@
       <label class="field">Sex <select id="f-sex"></select></label>
       <label class="field">Marital status <select id="f-marital"></select></label>
       <label class="field occ">Occupation <select id="f-occupation"></select></label>
-      <label class="field">State <select id="f-state" translate="no"></select></label>
+      <label class="field state">State <select id="f-state" translate="no"></select></label>
     </div>
     <button class="btn quiet" id="try-random" type="button">Load a person from the test set</button>
     <p class="sentence" id="try-sentence" translate="no" style="margin-top:20px"></p>
