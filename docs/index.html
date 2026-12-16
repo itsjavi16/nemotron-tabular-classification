@@ -230,7 +230,7 @@
       <div class="step">
         <div class="step-label">One row of the dataset</div>
         <div class="row-scroll">
-          <table class="row-table">
+          <table class="row-table" translate="no">
             <thead><tr><th>age</th><th>sex</th><th>marital_status</th><th>occupation</th><th>state</th></tr></thead>
             <tbody><tr id="hero-row"></tr></tbody>
           </table>
@@ -238,7 +238,7 @@
       </div>
       <div class="step">
         <div class="step-label">What the LLM reads</div>
-        <p class="sentence" id="hero-sentence"></p>
+        <p class="sentence" id="hero-sentence" translate="no"></p>
       </div>
       <div class="step">
         <div class="step-label">What each model predicted</div>
@@ -355,10 +355,10 @@
       <label class="field">Sex <select id="f-sex"></select></label>
       <label class="field">Marital status <select id="f-marital"></select></label>
       <label class="field occ">Occupation <select id="f-occupation"></select></label>
-      <label class="field">State <select id="f-state"></select></label>
+      <label class="field">State <select id="f-state" translate="no"></select></label>
     </div>
     <button class="btn quiet" id="try-random" type="button">Load a person from the test set</button>
-    <p class="sentence" id="try-sentence" style="margin-top:20px"></p>
+    <p class="sentence" id="try-sentence" translate="no" style="margin-top:20px"></p>
 
     <div class="result">
       <div>
@@ -594,7 +594,7 @@
     });
     document.getElementById("dis-count").textContent =
       a === b ? "Pick two different models." : `${idx.length} of ${N} people`;
-    const body = idx.map(i => `<tr><td>${esc(sentence(person(i)))}</td><td>${label(P.truth[i])}</td>
+    const body = idx.map(i => `<tr><td translate="no">${esc(sentence(person(i)))}</td><td>${label(P.truth[i])}</td>
       <td class="${right(a, i) ? "ok" : "bad"}">${label(P.preds[a][i])}</td>
       <td class="${right(b, i) ? "ok" : "bad"}">${label(P.preds[b][i])}</td></tr>`).join("");
     document.getElementById("dis-table").innerHTML = `<thead><tr><th>Person</th><th>Actually</th>
@@ -604,10 +604,20 @@
   document.querySelectorAll('input[name="dis"]').forEach(r => r.addEventListener("change", renderDisagree));
 
   // ---- try it ----
+  const STATE_NAMES = {
+    AK: "Alaska", AL: "Alabama", AR: "Arkansas", AZ: "Arizona", CA: "California", CO: "Colorado", CT: "Connecticut",
+    DC: "District of Columbia", DE: "Delaware", FL: "Florida", GA: "Georgia", HI: "Hawaii", IA: "Iowa", ID: "Idaho",
+    IL: "Illinois", IN: "Indiana", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", MA: "Massachusetts", MD: "Maryland",
+    ME: "Maine", MI: "Michigan", MN: "Minnesota", MO: "Missouri", MS: "Mississippi", MT: "Montana", NC: "North Carolina",
+    ND: "North Dakota", NE: "Nebraska", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NV: "Nevada",
+    NY: "New York", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", PR: "Puerto Rico", RI: "Rhode Island",
+    SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VA: "Virginia", VT: "Vermont",
+    WA: "Washington", WI: "Wisconsin", WV: "West Virginia", WY: "Wyoming",
+  };
   const F = { age: "f-age", sex: "f-sex", marital_status: "f-marital", occupation: "f-occupation", state: "f-state" };
   ["sex", "marital_status", "occupation", "state"].forEach(c => {
-    const opts = D.categories[c].map(v => ({ v, t: c === "state" ? v : pretty(v) }));
-    if (c === "occupation") opts.sort((p, q) => p.t.localeCompare(q.t));
+    const opts = D.categories[c].map(v => ({ v, t: c === "state" ? `${STATE_NAMES[v] || v} (${v})` : pretty(v) }));
+    if (c === "occupation" || c === "state") opts.sort((p, q) => p.t.localeCompare(q.t));
     document.getElementById(F[c]).innerHTML = opts.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join("");
   });
   const ageInput = document.getElementById("f-age");
