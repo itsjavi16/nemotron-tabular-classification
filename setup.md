@@ -30,23 +30,16 @@ Download from: https://docs.anaconda.com/miniconda/
 
 ## Step 3 — Create the Conda Environment
 
-### Local laptop (Nano 4B experiments)
+One environment, `nemotron`, covers every notebook and the app. Create it the same way on each machine (laptop, FDS workstation, desktop):
 
 ```bash
-conda create -n nemotron-local python=3.11 -y
-conda activate nemotron-local
+conda create -n nemotron python=3.11 -y
+conda activate nemotron
 pip install -r requirements.txt
-python -m ipykernel install --user --name nemotron-local --display-name "Nemotron Local (4B)"
+python -m ipykernel install --user --name nemotron --display-name "Nemotron"
 ```
 
-### FDS workstation (Nano 30B experiments)
-
-```bash
-conda create -n nemotron-fds python=3.11 -y
-conda activate nemotron-fds
-pip install -r requirements.txt
-python -m ipykernel install --user --name nemotron-fds --display-name "Nemotron FDS (30B)"
-```
+Which notebooks run where depends only on the GPU (see the hardware table above). Fine-tuning adds a few packages to this same environment (Step 7).
 
 ---
 
@@ -91,7 +84,7 @@ ds = load_dataset("nvidia/Nemotron-Personas-USA")
 1. Open the repo folder in VSCode
 2. Open any `.ipynb` notebook
 3. Click the kernel selector (top-right corner)
-4. Choose **Nemotron Local (4B)** or **Nemotron FDS (30B)**
+4. Choose **Nemotron**
 
 ---
 
@@ -113,11 +106,10 @@ nvidia-smi
 
 The top-right of the table should show `CUDA Version: 12.8` or higher.
 
-**2. Create a separate environment** in **Anaconda Prompt**, so the experiment environment stays untouched:
+**2. Activate the `nemotron` environment** from Step 3, in **Anaconda Prompt**:
 
 ```
-conda create -n nemotron-ft python=3.11 -y
-conda activate nemotron-ft
+conda activate nemotron
 ```
 
 **3. Install PyTorch with CUDA.** Go to https://pytorch.org/get-started/locally/, choose *Stable · Windows · Pip · Python* and the **newest CUDA version listed** (RTX 50-series cards need CUDA 12.8 or newer), then run the command it shows. It looks like:
@@ -140,8 +132,7 @@ You want `True`, your GPU's name, and a list that includes `sm_120` (RTX 50-seri
 
 ```
 cd /d "path\to\nemotron-tabular-classification"
-pip install -r requirements.txt -r requirements-finetune.txt
-python -m ipykernel install --user --name nemotron-ft --display-name "Nemotron Fine-tune"
+pip install -r requirements-finetune.txt
 ```
 
 **6. Hugging Face access.**
@@ -152,7 +143,7 @@ python -m ipykernel install --user --name nemotron-ft --display-name "Nemotron F
   ```
 - While signed in, open https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 and accept the license if the page asks.
 
-**7. Run the notebook.** Open `notebooks/06_finetune_lora.ipynb` in VS Code, pick the **Nemotron Fine-tune** kernel, and run the cells in order. Section 1 checks everything above and marks problems with ✗. The first run downloads about 8 GB into `C:\Users\<you>\.cache\huggingface`.
+**7. Run the notebook.** Open `notebooks/06_finetune_lora.ipynb` in VS Code, pick the **Nemotron** kernel, and run the cells in order. Section 1 checks everything above and marks problems with ✗. The first run downloads about 8 GB into `C:\Users\<you>\.cache\huggingface`.
 
 ### Option B — WSL2 (Linux inside Windows, faster)
 
@@ -171,7 +162,7 @@ Linux can use the optional `mamba-ssm` / `causal-conv1d` CUDA kernels, which spe
    ```
 4. Create the environment. On Linux, plain `pip install torch` already includes CUDA:
    ```bash
-   conda create -n nemotron-ft python=3.11 -y && conda activate nemotron-ft
+   conda create -n nemotron python=3.11 -y && conda activate nemotron
    pip install torch
    pip install -r requirements.txt -r requirements-finetune.txt
    ```
@@ -179,7 +170,7 @@ Linux can use the optional `mamba-ssm` / `causal-conv1d` CUDA kernels, which spe
    ```bash
    pip install causal-conv1d mamba-ssm --no-build-isolation
    ```
-6. Open the folder from VS Code with the **WSL** extension (`code .` inside Ubuntu), pick the `nemotron-ft` interpreter, and run the notebook.
+6. Open the folder from VS Code with the **WSL** extension (`code .` inside Ubuntu), pick the `nemotron` interpreter, and run the notebook.
 
 ### What the notebook produces
 
@@ -223,7 +214,7 @@ python -m src.make_results_table
 | `conda: command not found` | Open Anaconda Prompt instead of regular terminal |
 | `ollama: command not found` | Install Ollama from ollama.com and restart terminal |
 | `ModuleNotFoundError` | Run `pip install -r requirements.txt` in the correct conda env |
-| Kernel not showing in VSCode | Run `python -m ipykernel install --user --name nemotron-local` |
+| Kernel not showing in VSCode | Run `python -m ipykernel install --user --name nemotron --display-name "Nemotron"` |
 | Dataset download fails | Check internet connection — needs ~2.7 GB download |
 | Ollama connection refused | Run `ollama serve` in a separate terminal |
 | CUDA out of memory | Reduce batch size or use a smaller quantization |

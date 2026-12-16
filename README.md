@@ -38,6 +38,23 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 - **Hardware.** 4B ran on an RTX 4060 laptop (8 GB). 30B (MoE, 3B active parameters, Q4_K_M) ran on an RTX 5000 Ada workstation (32 GB). LoRA fine-tuning ran on an RTX 5060 Ti desktop (16 GB).
 - \* **Fine-tuned speed.** The fine-tuned model runs in Hugging Face `transformers` rather than Ollama and outputs one label with no reasoning, so its time per row isn't directly comparable with the prompted runs.
 
+## Interactive app
+
+`app/streamlit_app.py` is a Streamlit app with three tabs:
+
+- **Overview:** the results chart with hover details, and the key findings.
+- **Explore the predictions:** accuracy by age and by occupation for every model, and a browser of the people where two models disagree.
+- **Try it:** describe a person and get XGBoost's prediction instantly. With [Ollama](https://ollama.com) running locally, it also asks Nemotron Nano 4B and 30B live and shows their reasoning.
+
+Run it locally:
+
+```bash
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+The live Nemotron answers need Ollama with `nemotron-3-nano:4b` and/or `nemotron-3-nano:30b-a3b-q4_K_M` pulled. Without Ollama (for example on Streamlit Community Cloud) everything else works and the live section explains how to enable it.
+
 ## Method
 
 1. **Data.** We sampled 5,000 adults from Nemotron-Personas-USA (a synthetic, census-grounded dataset) and kept occupations with at least 20 rows. That leaves 3,075 rows, split 80/20 (stratified, seed 42) into 2,460 train and 615 test. Features: `age`, `sex`, `marital_status`, `occupation`, `state`. Label: `college` (associate's or higher) vs. `not_college`.
@@ -59,6 +76,10 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 │   ├── 04_nano30b.ipynb              # Nano 30B zero/few-shot/no-reasoning (workstation)
 │   ├── 05_error_analysis.ipynb       # agreement, attribution, manager experiment
 │   └── 06_finetune_lora.ipynb        # LoRA fine-tuning of 4B
+├── app/
+│   ├── streamlit_app.py              # interactive results + live demo
+│   ├── live.py                       # XGBoost scoring and Ollama client for the app
+│   └── assets/                       # saved XGBoost model + per-person predictions
 ├── src/
 │   ├── serialize.py                  # row -> sentence
 │   ├── prompts.py                    # zero-shot / few-shot / no-reasoning prompts
@@ -66,11 +87,12 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 │   ├── parse_response.py             # extract label + reasoning trace
 │   ├── baselines.py                  # RF + XGBoost, identical to notebook 01
 │   ├── evaluate.py                   # metrics, confidence intervals, McNemar
-│   └── make_results_table.py         # rebuild results table + headline chart
+│   ├── make_results_table.py         # rebuild results table + headline chart
+│   └── export_app_assets.py          # rebuild app/assets from data/ and results/
 ├── results/                          # raw predictions, metrics, figures
 ├── data/                             # train/test split (gitignored, created by 01)
-├── requirements.txt
-├── requirements-finetune.txt         # extra deps for notebook 06
+├── requirements.txt                  # everything for the notebooks and the app
+├── requirements-finetune.txt         # extra deps for notebook 06 (install PyTorch first)
 └── setup.md                          # full environment guide
 ```
 
@@ -99,7 +121,7 @@ To rerun the experiments, install Ollama, pull the models (`ollama pull nemotron
 
 ## Tech stack
 
-Python · pandas · scikit-learn · XGBoost · Ollama · Hugging Face Transformers · PEFT (LoRA) · TRL · NVIDIA Nemotron Nano (4B, 30B-A3B) · Jupyter
+Python · pandas · scikit-learn · XGBoost · Ollama · Streamlit · Plotly · Hugging Face Transformers · PEFT (LoRA) · TRL · NVIDIA Nemotron Nano (4B, 30B-A3B) · Jupyter
 
 ## Author
 
