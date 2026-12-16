@@ -1,0 +1,616 @@
+row_id,input,occupation,true_label,pred_label,raw,correct,time_ms
+0,"A 35-year-old male, divorced, working as a shipping receiving or inventory clerk. Located in OK.",shipping receiving or inventory clerk,not_college,not_college,not_college,True,750
+1,"A 57-year-old male, married present, working as a driver sales worker or truck driver. Located in MN.",driver sales worker or truck driver,not_college,not_college,not_college,True,240
+2,"A 37-year-old male, married present, working as a computer support specialist. Located in UT.",computer support specialist,college,college,college,True,211
+3,"A 38-year-old female, never married, working as a cashier. Located in LA.",cashier,college,not_college,not_college,False,260
+4,"A 37-year-old female, married present, working as a software developer. Located in MN.",software developer,college,college,college,True,219
+5,"A 36-year-old male, never married, working as a software developer. Located in CA.",software developer,not_college,college,college,False,204
+6,"A 41-year-old female, married present, working as a police officer. Located in OK.",police officer,college,not_college,not_college,False,257
+7,"A 59-year-old female, married present, working as a janitor or building cleaner. Located in CT.",janitor or building cleaner,not_college,not_college,not_college,True,229
+8,"A 32-year-old male, married present, working as a registered nurse. Located in NV.",registered nurse,college,college,college,True,196
+9,"A 24-year-old female, married present, working as a miscellaneous agricultural worker. Located in NC.",miscellaneous agricultural worker,college,not_college,not_college,False,235
+10,"A 60-year-old female, divorced, working as a retail salesperson. Located in KY.",retail salesperson,college,not_college,not_college,False,270
+11,"A 21-year-old male, never married, working as a secondary school teacher. Located in DC.",secondary school teacher,not_college,college,college,False,219
+12,"A 61-year-old female, divorced, working as a customer service representative. Located in TX.",customer service representative,college,not_college,not_college,False,262
+13,"A 55-year-old female, married present, working as a general or operations manager. Located in GA.",general or operations manager,college,college,college,True,195
+14,"A 58-year-old female, divorced, working as a retail salesperson. Located in FL.",retail salesperson,not_college,college,college,False,182
+15,"A 56-year-old male, divorced, working as a landscaping or groundskeeping worker. Located in CA.",landscaping or groundskeeping worker,not_college,not_college,not_college,True,241
+16,"A 47-year-old female, divorced, working as a sales representative wholesale or manufacturing. Located in FL.",sales representative wholesale or manufacturing,not_college,not_college,not_college,True,220
+17,"A 51-year-old male, married present, working as a manager. Located in TN.",manager,college,college,college,True,184
+18,"A 24-year-old female, never married, working as a personal care aide. Located in NC.",personal care aide,not_college,not_college,not_college,True,228
+19,"A 34-year-old female, never married, working as a receptionist or information clerk. Located in AZ.",receptionist or information clerk,not_college,not_college,not_college,True,223
+20,"A 42-year-old female, married present, working as a computer systems analyst. Located in WA.",computer systems analyst,college,college,college,True,194
+21,"A 54-year-old female, married present, working as a project management specialist. Located in NC.",project management specialist,college,college,college,True,222
+22,"A 62-year-old female, married present, working as a postsecondary teacher. Located in FL.",postsecondary teacher,college,college,college,True,209
+23,"A 20-year-old female, never married, working as a elementary or middle school teacher. Located in AZ.",elementary or middle school teacher,college,college,college,True,221
+24,"A 50-year-old female, never married, working as a automotive service technician or mechanic. Located in CA.",automotive service technician or mechanic,not_college,not_college,not_college,True,265
+25,"A 24-year-old male, never married, working as a registered nurse. Located in TX.",registered nurse,not_college,not_college,not_college,True,264
+26,"A 64-year-old male, separated, working as a industrial truck or tractor operator. Located in NC.",industrial truck or tractor operator,not_college,not_college,not_college,True,281
+27,"A 42-year-old female, married present, working as a cashier. Located in OH.",cashier,college,not_college,not_college,False,271
+28,"A 59-year-old male, married present, working as a registered nurse. Located in NY.",registered nurse,not_college,college,college,False,220
+29,"A 51-year-old female, never married, working as a first line supervisor of retail sales worker. Located in PR.",first line supervisor of retail sales worker,college,college,college,True,237
+30,"A 47-year-old male, married present, working as a customer service representative. Located in CA.",customer service representative,college,college,college,True,222
+31,"A 35-year-old female, divorced, working as a software developer. Located in MO.",software developer,college,college,college,True,204
+32,"A 39-year-old female, married present, working as a janitor or building cleaner. Located in FL.",janitor or building cleaner,not_college,not_college,not_college,True,265
+33,"A 59-year-old male, married present, working as a driver sales worker or truck driver. Located in GA.",driver sales worker or truck driver,not_college,not_college,not_college,True,243
+34,"A 57-year-old male, married present, working as a shipping receiving or inventory clerk. Located in NJ.",shipping receiving or inventory clerk,not_college,not_college,not_college,True,243
+35,"A 64-year-old female, married present, working as a office clerk general. Located in UT.",office clerk general,not_college,not_college,not_college,True,245
+36,"A 49-year-old female, married present, working as a carpenter. Located in UT.",carpenter,not_college,not_college,not_college,True,241
+37,"A 33-year-old male, never married, working as a sales representative of services. Located in CA.",sales representative of services,college,college,college,True,192
+38,"A 54-year-old male, married present, working as a stocker or order filler. Located in NY.",stocker or order filler,not_college,not_college,not_college,True,256
+39,"A 41-year-old female, married present, working as a waiter or waitress. Located in FL.",waiter or waitress,not_college,not_college,not_college,True,244
+40,"A 51-year-old male, married present, working as a courier or messenger. Located in FL.",courier or messenger,not_college,not_college,not_college,True,231
+41,"A 22-year-old male, never married, working as a real estate broker or sales agent. Located in NY.",real estate broker or sales agent,not_college,not_college,not_college,True,247
+42,"A 59-year-old male, divorced, working as a first line supervisor of production or operating worker. Located in MA.",first line supervisor of production or operating worker,college,college,college,True,188
+43,"A 48-year-old male, divorced, working as a management analyst. Located in CA.",management analyst,college,college,college,True,188
+44,"A 20-year-old male, never married, working as a driver sales worker or truck driver. Located in NY.",driver sales worker or truck driver,not_college,not_college,not_college,True,245
+45,"A 31-year-old female, married present, working as a registered nurse. Located in GA.",registered nurse,college,college,college,True,188
+46,"A 62-year-old male, never married, working as a software developer. Located in IL.",software developer,not_college,college,college,False,198
+47,"A 48-year-old female, divorced, working as a management analyst. Located in OH.",management analyst,college,college,college,True,199
+48,"A 35-year-old female, married present, working as a software developer. Located in MS.",software developer,not_college,college,college,False,190
+49,"A 37-year-old male, married present, working as a first line supervisor of retail sales worker. Located in AZ.",first line supervisor of retail sales worker,college,college,college,True,219
+50,"A 56-year-old male, married present, working as a personal financial advisor. Located in MI.",personal financial advisor,college,college,college,True,226
+51,"A 54-year-old female, never married, working as a inspector tester sorter sampler or weigher. Located in CA.",inspector tester sorter sampler or weigher,college,not_college,not_college,False,274
+52,"A 37-year-old female, married present, working as a accountant or auditor. Located in KY.",accountant or auditor,college,college,college,True,229
+53,"A 42-year-old male, married present, working as a software developer. Located in WI.",software developer,college,college,college,True,217
+54,"A 50-year-old female, divorced, working as a civil engineer. Located in PA.",civil engineer,college,college,college,True,214
+55,"A 62-year-old male, married present, working as a miscellaneous agricultural worker. Located in OH.",miscellaneous agricultural worker,not_college,not_college,not_college,True,259
+56,"A 22-year-old female, married present, working as a bus driver school. Located in WA.",bus driver school,not_college,not_college,not_college,True,278
+57,"A 34-year-old female, never married, working as a licensed practical or licensed vocational nurse. Located in NC.",licensed practical or licensed vocational nurse,college,college,college,True,194
+58,"A 57-year-old male, married present, working as a manager. Located in TX.",manager,college,college,college,True,195
+59,"A 32-year-old female, never married, working as a miscellaneous agricultural worker. Located in CA.",miscellaneous agricultural worker,not_college,not_college,not_college,True,246
+60,"A 39-year-old female, married present, working as a maintenance or repair worker general. Located in CA.",maintenance or repair worker general,not_college,not_college,not_college,True,234
+61,"A 44-year-old male, married present, working as a manager. Located in GA.",manager,college,college,college,True,220
+62,"A 44-year-old female, married present, working as a secretary or administrative assistant. Located in WA.",secretary or administrative assistant,not_college,not_college,not_college,True,256
+63,"A 68-year-old female, divorced, working as a elementary or middle school teacher. Located in CA.",elementary or middle school teacher,college,college,college,True,184
+64,"A 61-year-old female, married present, working as a waiter or waitress. Located in FL.",waiter or waitress,not_college,not_college,not_college,True,228
+65,"A 65-year-old female, divorced, working as a construction laborer. Located in MI.",construction laborer,not_college,not_college,not_college,True,228
+66,"A 54-year-old male, married present, working as a teaching assistant. Located in NJ.",teaching assistant,college,college,college,True,196
+67,"A 23-year-old female, never married, working as a inspector tester sorter sampler or weigher. Located in CA.",inspector tester sorter sampler or weigher,not_college,not_college,not_college,True,232
+68,"A 42-year-old male, never married, working as a physician. Located in AL.",physician,not_college,college,college,False,214
+69,"A 41-year-old female, divorced, working as a medical or health services manager. Located in CT.",medical or health services manager,not_college,college,college,False,190
+70,"A 50-year-old male, married present, working as a inspector tester sorter sampler or weigher. Located in CA.",inspector tester sorter sampler or weigher,not_college,not_college,not_college,True,225
+71,"A 28-year-old female, never married, working as a manager. Located in GA.",manager,not_college,college,college,False,183
+72,"A 53-year-old female, married present, working as a bookkeeping accounting or auditing clerk. Located in IL.",bookkeeping accounting or auditing clerk,not_college,not_college,not_college,True,227
+73,"A 23-year-old female, never married, working as a elementary or middle school teacher. Located in TX.",elementary or middle school teacher,college,college,college,True,193
+74,"A 72-year-old male, married present, working as a computer systems analyst. Located in OH.",computer systems analyst,not_college,college,college,False,183
+75,"A 37-year-old male, divorced, working as a personal care aide. Located in MD.",personal care aide,not_college,not_college,not_college,True,226
+76,"A 55-year-old male, married present, working as a secondary school teacher. Located in MI.",secondary school teacher,college,college,college,True,184
+77,"A 54-year-old female, separated, working as a assembler or fabricator. Located in MI.",assembler or fabricator,not_college,not_college,not_college,True,232
+78,"A 35-year-old male, divorced, working as a sales representative wholesale or manufacturing. Located in NM.",sales representative wholesale or manufacturing,college,not_college,not_college,False,235
+79,"A 18-year-old male, never married, working as a janitor or building cleaner. Located in MO.",janitor or building cleaner,not_college,not_college,not_college,True,232
+80,"A 20-year-old female, never married, working as a licensed practical or licensed vocational nurse. Located in IL.",licensed practical or licensed vocational nurse,not_college,not_college,not_college,True,237
+81,"A 50-year-old male, married present, working as a first line supervisor of non retail sales worker. Located in PA.",first line supervisor of non retail sales worker,college,college,college,True,189
+82,"A 30-year-old female, married present, working as a police officer. Located in TX.",police officer,not_college,not_college,not_college,True,240
+83,"A 37-year-old male, never married, working as a production worker. Located in MI.",production worker,not_college,not_college,not_college,True,253
+84,"A 52-year-old male, married present, working as a courier or messenger. Located in MD.",courier or messenger,college,not_college,not_college,False,228
+85,"A 54-year-old female, never married, working as a elementary or middle school teacher. Located in MD.",elementary or middle school teacher,college,college,college,True,191
+86,"A 43-year-old female, never married, working as a retail salesperson. Located in FL.",retail salesperson,not_college,college,college,False,185
+87,"A 42-year-old female, divorced, working as a registered nurse. Located in TX.",registered nurse,not_college,college,college,False,201
+88,"A 25-year-old male, never married, working as a sales representative of services. Located in MO.",sales representative of services,not_college,not_college,not_college,True,232
+89,"A 40-year-old female, married present, working as a maintenance or repair worker general. Located in MO.",maintenance or repair worker general,not_college,not_college,not_college,True,231
+90,"A 60-year-old male, married present, working as a stocker or order filler. Located in AZ.",stocker or order filler,not_college,not_college,not_college,True,237
+91,"A 22-year-old female, never married, working as a personal care aide. Located in WV.",personal care aide,not_college,not_college,not_college,True,237
+92,"A 31-year-old male, never married, working as a clergy. Located in SC.",clergy,college,college,college,True,185
+93,"A 56-year-old male, never married, working as a elementary or middle school teacher. Located in NC.",elementary or middle school teacher,college,college,college,True,224
+94,"A 36-year-old female, married present, working as a first line supervisor of retail sales worker. Located in IL.",first line supervisor of retail sales worker,college,college,college,True,253
+95,"A 48-year-old female, married present, working as a software developer. Located in CT.",software developer,college,college,college,True,257
+96,"A 23-year-old male, never married, working as a carpenter. Located in NY.",carpenter,not_college,not_college,not_college,True,251
+97,"A 43-year-old male, divorced, working as a software developer. Located in IL.",software developer,college,college,college,True,183
+98,"A 20-year-old female, never married, working as a retail salesperson. Located in FL.",retail salesperson,college,not_college,not_college,False,234
+99,"A 57-year-old male, never married, working as a sales representative wholesale or manufacturing. Located in IL.",sales representative wholesale or manufacturing,college,not_college,not_college,False,224
+100,"A 29-year-old female, never married, working as a first line supervisor of retail sales worker. Located in RI.",first line supervisor of retail sales worker,college,college,college,True,193
+101,"A 32-year-old female, married present, working as a automotive service technician or mechanic. Located in MO.",automotive service technician or mechanic,not_college,not_college,not_college,True,236
+102,"A 18-year-old male, never married, working as a accountant or auditor. Located in WV.",accountant or auditor,college,not_college,not_college,False,222
+103,"A 47-year-old male, married present, working as a manager. Located in IL.",manager,not_college,college,college,False,193
+104,"A 51-year-old female, married present, working as a driver sales worker or truck driver. Located in TX.",driver sales worker or truck driver,not_college,not_college,not_college,True,222
+105,"A 59-year-old male, never married, working as a secretary or administrative assistant. Located in MS.",secretary or administrative assistant,not_college,not_college,not_college,True,225
+106,"A 38-year-old male, married present, working as a clergy. Located in CA.",clergy,college,college,college,True,180
+107,"A 33-year-old female, married present, working as a software developer. Located in SC.",software developer,not_college,college,college,False,181
+108,"A 38-year-old female, married present, working as a retail salesperson. Located in AZ.",retail salesperson,not_college,college,college,False,192
+109,"A 29-year-old female, never married, working as a carpenter. Located in WV.",carpenter,college,not_college,not_college,False,224
+110,"A 61-year-old male, widowed, working as a shipping receiving or inventory clerk. Located in GA.",shipping receiving or inventory clerk,not_college,not_college,not_college,True,222
+111,"A 55-year-old female, married present, working as a cashier. Located in TX.",cashier,college,not_college,not_college,False,220
+112,"A 26-year-old male, never married, working as a chief executive. Located in PA.",chief executive,college,college,college,True,181
+113,"A 63-year-old male, married present, working as a retail salesperson. Located in NJ.",retail salesperson,not_college,college,college,False,181
+114,"A 40-year-old female, married present, working as a laborer or freight stock or material mover. Located in FL.",laborer or freight stock or material mover,college,not_college,not_college,False,219
+115,"A 20-year-old female, never married, working as a janitor or building cleaner. Located in PA.",janitor or building cleaner,not_college,not_college,not_college,True,223
+116,"A 38-year-old male, married present, working as a retail salesperson. Located in WA.",retail salesperson,college,college,college,True,180
+117,"A 46-year-old male, never married, working as a electrician. Located in FL.",electrician,not_college,college,college,False,179
+118,"A 27-year-old female, married present, working as a first line supervisor of non retail sales worker. Located in AZ.",first line supervisor of non retail sales worker,college,college,college,True,200
+119,"A 52-year-old female, never married, working as a office clerk general. Located in CA.",office clerk general,not_college,not_college,not_college,True,239
+120,"A 59-year-old male, married present, working as a registered nurse. Located in TX.",registered nurse,college,college,college,True,183
+121,"A 46-year-old female, never married, working as a bookkeeping accounting or auditing clerk. Located in AZ.",bookkeeping accounting or auditing clerk,college,not_college,not_college,False,220
+122,"A 39-year-old female, married present, working as a manager. Located in OK.",manager,not_college,not_college,not_college,True,219
+123,"A 46-year-old male, married present, working as a postsecondary teacher. Located in NY.",postsecondary teacher,college,college,college,True,198
+124,"A 19-year-old female, never married, working as a construction laborer. Located in MO.",construction laborer,not_college,not_college,not_college,True,277
+125,"A 55-year-old female, married present, working as a cashier. Located in PA.",cashier,not_college,not_college,not_college,True,243
+126,"A 47-year-old female, married present, working as a carpenter. Located in CA.",carpenter,not_college,college,college,False,183
+127,"A 60-year-old male, never married, working as a physician. Located in TX.",physician,college,college,college,True,258
+128,"A 43-year-old female, married present, working as a cashier. Located in GA.",cashier,not_college,not_college,not_college,True,250
+129,"A 55-year-old male, divorced, working as a miscellaneous agricultural worker. Located in DE.",miscellaneous agricultural worker,not_college,not_college,not_college,True,288
+130,"A 62-year-old female, married present, working as a accountant or auditor. Located in PR.",accountant or auditor,college,college,college,True,209
+131,"A 58-year-old male, married present, working as a customer service representative. Located in AR.",customer service representative,not_college,not_college,not_college,True,306
+132,"A 48-year-old female, married present, working as a maintenance or repair worker general. Located in NM.",maintenance or repair worker general,not_college,not_college,not_college,True,288
+133,"A 28-year-old male, married present, working as a real estate broker or sales agent. Located in CA.",real estate broker or sales agent,not_college,college,college,False,230
+134,"A 21-year-old male, never married, working as a first line supervisor of retail sales worker. Located in CA.",first line supervisor of retail sales worker,college,not_college,not_college,False,326
+135,"A 56-year-old male, married present, working as a maid or housekeeping cleaner. Located in CA.",maid or housekeeping cleaner,not_college,not_college,not_college,True,252
+136,"A 28-year-old male, never married, working as a janitor or building cleaner. Located in PA.",janitor or building cleaner,not_college,not_college,not_college,True,282
+137,"A 48-year-old female, divorced, working as a first line supervisor of retail sales worker. Located in TX.",first line supervisor of retail sales worker,not_college,college,college,False,217
+138,"A 33-year-old female, married present, working as a mathematical science occupation. Located in NC.",mathematical science occupation,college,college,college,True,187
+139,"A 40-year-old male, married present, working as a manager. Located in TN.",manager,college,college,college,True,193
+140,"A 74-year-old female, married present, working as a cashier. Located in TN.",cashier,not_college,not_college,not_college,True,251
+141,"A 55-year-old male, widowed, working as a janitor or building cleaner. Located in AZ.",janitor or building cleaner,not_college,not_college,not_college,True,225
+142,"A 35-year-old male, never married, working as a physician. Located in TX.",physician,college,college,college,True,188
+143,"A 46-year-old female, married present, working as a customer service representative. Located in TX.",customer service representative,college,not_college,not_college,False,229
+144,"A 38-year-old female, married present, working as a property real estate or community association manager. Located in PA.",property real estate or community association manager,college,college,college,True,187
+145,"A 64-year-old female, never married, working as a computer support specialist. Located in AL.",computer support specialist,not_college,college,college,False,192
+146,"A 37-year-old female, never married, working as a retail salesperson. Located in KS.",retail salesperson,not_college,college,college,False,182
+147,"A 59-year-old female, divorced, working as a bus driver school. Located in IN.",bus driver school,not_college,not_college,not_college,True,241
+148,"A 45-year-old female, married present, working as a financial manager. Located in NY.",financial manager,not_college,college,college,False,179
+149,"A 20-year-old female, never married, working as a childcare worker. Located in NY.",childcare worker,not_college,not_college,not_college,True,235
+150,"A 30-year-old male, married present, working as a software developer. Located in VA.",software developer,not_college,college,college,False,186
+151,"A 32-year-old male, married present, working as a engineer. Located in LA.",engineer,college,college,college,True,180
+152,"A 48-year-old male, divorced, working as a retail salesperson. Located in MO.",retail salesperson,college,college,college,True,185
+153,"A 42-year-old female, married present, working as a financial manager. Located in TX.",financial manager,college,college,college,True,179
+154,"A 59-year-old female, never married, working as a cashier. Located in NY.",cashier,not_college,not_college,not_college,True,220
+155,"A 22-year-old male, never married, working as a stocker or order filler. Located in TX.",stocker or order filler,not_college,not_college,not_college,True,225
+156,"A 26-year-old male, married present, working as a computer systems analyst. Located in NC.",computer systems analyst,college,college,college,True,179
+157,"A 59-year-old female, divorced, working as a medical or health services manager. Located in VA.",medical or health services manager,college,college,college,True,189
+158,"A 53-year-old male, never married, working as a automotive service technician or mechanic. Located in PA.",automotive service technician or mechanic,college,not_college,not_college,False,235
+159,"A 62-year-old male, married present, working as a sales representative wholesale or manufacturing. Located in IL.",sales representative wholesale or manufacturing,not_college,not_college,not_college,True,227
+160,"A 45-year-old female, married present, working as a secretary or administrative assistant. Located in GA.",secretary or administrative assistant,not_college,not_college,not_college,True,225
+161,"A 44-year-old male, never married, working as a landscaping or groundskeeping worker. Located in NY.",landscaping or groundskeeping worker,not_college,not_college,not_college,True,221
+162,"A 49-year-old male, married present, working as a software developer. Located in FL.",software developer,college,college,college,True,181
+163,"A 26-year-old male, never married, working as a sales representative wholesale or manufacturing. Located in PA.",sales representative wholesale or manufacturing,not_college,not_college,not_college,True,222
+164,"A 64-year-old male, married present, working as a customer service representative. Located in TX.",customer service representative,not_college,not_college,not_college,True,226
+165,"A 50-year-old male, married present, working as a receptionist or information clerk. Located in CA.",receptionist or information clerk,not_college,not_college,not_college,True,221
+166,"A 34-year-old female, never married, working as a human resources worker. Located in MA.",human resources worker,college,college,college,True,189
+167,"A 54-year-old male, married present, working as a retail salesperson. Located in AL.",retail salesperson,not_college,college,college,False,181
+168,"A 38-year-old female, never married, working as a manager. Located in PA.",manager,college,college,college,True,198
+169,"A 29-year-old female, married present, working as a customer service representative. Located in WA.",customer service representative,not_college,college,college,False,205
+170,"A 57-year-old male, married present, working as a retail salesperson. Located in SC.",retail salesperson,not_college,college,college,False,201
+171,"A 54-year-old male, married present, working as a software developer. Located in MN.",software developer,not_college,college,college,False,190
+172,"A 54-year-old male, married present, working as a courier or messenger. Located in MO.",courier or messenger,not_college,not_college,not_college,True,250
+173,"A 63-year-old male, never married, working as a clergy. Located in PA.",clergy,not_college,college,college,False,183
+174,"A 35-year-old male, never married, working as a driver sales worker or truck driver. Located in MS.",driver sales worker or truck driver,not_college,not_college,not_college,True,250
+175,"A 56-year-old male, separated, working as a driver sales worker or truck driver. Located in CT.",driver sales worker or truck driver,not_college,not_college,not_college,True,236
+176,"A 51-year-old female, married present, working as a production worker. Located in WA.",production worker,not_college,not_college,not_college,True,276
+177,"A 26-year-old female, married present, working as a civil engineer. Located in AZ.",civil engineer,college,college,college,True,193
+178,"A 36-year-old male, married present, working as a postsecondary teacher. Located in MD.",postsecondary teacher,college,college,college,True,204
+179,"A 24-year-old female, never married, working as a childcare worker. Located in IA.",childcare worker,not_college,not_college,not_college,True,247
+180,"A 41-year-old female, married present, working as a computer support specialist. Located in WA.",computer support specialist,not_college,college,college,False,190
+181,"A 27-year-old female, never married, working as a driver sales worker or truck driver. Located in AZ.",driver sales worker or truck driver,college,not_college,not_college,False,247
+182,"A 33-year-old male, never married, working as a project management specialist. Located in CO.",project management specialist,not_college,college,college,False,211
+183,"A 34-year-old male, married present, working as a computer support specialist. Located in PA.",computer support specialist,college,college,college,True,204
+184,"A 72-year-old male, married present, working as a janitor or building cleaner. Located in VA.",janitor or building cleaner,not_college,not_college,not_college,True,225
+185,"A 22-year-old male, never married, working as a laborer or freight stock or material mover. Located in MI.",laborer or freight stock or material mover,not_college,not_college,not_college,True,227
+186,"A 42-year-old female, divorced, working as a manager. Located in MO.",manager,college,college,college,True,179
+187,"A 48-year-old male, married present, working as a customer service representative. Located in OK.",customer service representative,not_college,not_college,not_college,True,224
+188,"A 19-year-old male, never married, working as a first line supervisor of retail sales worker. Located in ME.",first line supervisor of retail sales worker,not_college,not_college,not_college,True,248
+189,"A 43-year-old female, married present, working as a software developer. Located in WA.",software developer,not_college,college,college,False,181
+190,"A 65-year-old female, widowed, working as a stocker or order filler. Located in OH.",stocker or order filler,not_college,not_college,not_college,True,226
+191,"A 57-year-old female, married present, working as a registered nurse. Located in WI.",registered nurse,college,college,college,True,181
+192,"A 34-year-old female, never married, working as a postsecondary teacher. Located in MD.",postsecondary teacher,college,college,college,True,188
+193,"A 63-year-old female, married present, working as a secondary school teacher. Located in AZ.",secondary school teacher,college,college,college,True,195
+194,"A 45-year-old female, married present, working as a secretary or administrative assistant. Located in GA.",secretary or administrative assistant,not_college,not_college,not_college,True,225
+195,"A 57-year-old male, married present, working as a miscellaneous agricultural worker. Located in TX.",miscellaneous agricultural worker,not_college,not_college,not_college,True,224
+196,"A 57-year-old female, married present, working as a mathematical science occupation. Located in MA.",mathematical science occupation,college,college,college,True,180
+197,"A 30-year-old female, divorced, working as a engineering technologist or technician. Located in TX.",engineering technologist or technician,college,college,college,True,183
+198,"A 46-year-old male, never married, working as a driver sales worker or truck driver. Located in LA.",driver sales worker or truck driver,not_college,not_college,not_college,True,230
+199,"A 70-year-old male, married present, working as a laborer or freight stock or material mover. Located in GA.",laborer or freight stock or material mover,not_college,not_college,not_college,True,232
+200,"A 27-year-old female, never married, working as a civil engineer. Located in CA.",civil engineer,college,college,college,True,182
+201,"A 64-year-old female, divorced, working as a stocker or order filler. Located in MI.",stocker or order filler,not_college,not_college,not_college,True,266
+202,"A 57-year-old male, married present, working as a postsecondary teacher. Located in IL.",postsecondary teacher,college,college,college,True,193
+203,"A 52-year-old female, married present, working as a customer service representative. Located in OH.",customer service representative,not_college,not_college,not_college,True,275
+204,"A 35-year-old male, married present, working as a engineer. Located in OK.",engineer,college,college,college,True,258
+205,"A 61-year-old male, divorced, working as a sales representative of services. Located in CA.",sales representative of services,not_college,college,college,False,208
+206,"A 33-year-old female, never married, working as a engineering technologist or technician. Located in PA.",engineering technologist or technician,college,college,college,True,214
+207,"A 55-year-old male, never married, working as a cook. Located in NH.",cook,not_college,not_college,not_college,True,260
+208,"A 31-year-old female, never married, working as a computer occupation. Located in VA.",computer occupation,college,college,college,True,244
+209,"A 39-year-old female, married present, working as a elementary or middle school teacher. Located in ID.",elementary or middle school teacher,college,college,college,True,252
+210,"A 36-year-old female, never married, working as a chief executive. Located in NJ.",chief executive,not_college,college,college,False,212
+211,"A 30-year-old female, separated, working as a construction laborer. Located in FL.",construction laborer,not_college,not_college,not_college,True,246
+212,"A 30-year-old female, married present, working as a human resources worker. Located in GA.",human resources worker,college,college,college,True,188
+213,"A 63-year-old female, married present, working as a sales representative wholesale or manufacturing. Located in MN.",sales representative wholesale or manufacturing,college,not_college,not_college,False,233
+214,"A 36-year-old male, married present, working as a cook. Located in CA.",cook,not_college,not_college,not_college,True,228
+215,"A 42-year-old male, never married, working as a driver sales worker or truck driver. Located in NY.",driver sales worker or truck driver,not_college,not_college,not_college,True,236
+216,"A 66-year-old male, married present, working as a elementary or middle school teacher. Located in OH.",elementary or middle school teacher,college,college,college,True,189
+217,"A 55-year-old female, married present, working as a first line supervisor of retail sales worker. Located in IA.",first line supervisor of retail sales worker,college,college,college,True,181
+218,"A 48-year-old female, married present, working as a financial manager. Located in MD.",financial manager,college,college,college,True,216
+219,"A 47-year-old male, never married, working as a physician. Located in MN.",physician,not_college,college,college,False,199
+220,"A 60-year-old male, separated, working as a engineering technologist or technician. Located in FL.",engineering technologist or technician,not_college,college,college,False,187
+221,"A 43-year-old female, married present, working as a insurance sales agent. Located in IL.",insurance sales agent,college,not_college,not_college,False,220
+222,"A 53-year-old male, never married, working as a first line supervisor of non retail sales worker. Located in TX.",first line supervisor of non retail sales worker,college,not_college,not_college,False,233
+223,"A 30-year-old female, never married, working as a automotive service technician or mechanic. Located in SC.",automotive service technician or mechanic,not_college,not_college,not_college,True,229
+224,"A 53-year-old male, married present, working as a accountant or auditor. Located in OH.",accountant or auditor,college,college,college,True,182
+225,"A 42-year-old male, married present, working as a licensed practical or licensed vocational nurse. Located in ID.",licensed practical or licensed vocational nurse,college,college,college,True,183
+226,"A 23-year-old male, never married, working as a physician. Located in IN.",physician,not_college,college,college,False,181
+227,"A 34-year-old female, married present, working as a business operations specialist. Located in NJ.",business operations specialist,not_college,college,college,False,216
+228,"A 36-year-old female, never married, working as a personal financial advisor. Located in LA.",personal financial advisor,college,college,college,True,218
+229,"A 25-year-old male, never married, working as a sales representative wholesale or manufacturing. Located in MA.",sales representative wholesale or manufacturing,not_college,not_college,not_college,True,262
+230,"A 39-year-old male, married present, working as a physician. Located in MI.",physician,college,college,college,True,183
+231,"A 38-year-old female, never married, working as a stocker or order filler. Located in TX.",stocker or order filler,not_college,not_college,not_college,True,217
+232,"A 45-year-old female, never married, working as a first line supervisor of office or administrative support worker. Located in NJ.",first line supervisor of office or administrative support worker,not_college,college,college,False,180
+233,"A 71-year-old male, married present, working as a elementary or middle school teacher. Located in LA.",elementary or middle school teacher,college,college,college,True,175
+234,"A 59-year-old male, divorced, working as a office clerk general. Located in GA.",office clerk general,not_college,not_college,not_college,True,216
+235,"A 40-year-old male, never married, working as a manager. Located in TX.",manager,not_college,college,college,False,181
+236,"A 29-year-old male, never married, working as a physician. Located in FL.",physician,not_college,college,college,False,175
+237,"A 26-year-old male, never married, working as a driver sales worker or truck driver. Located in FL.",driver sales worker or truck driver,not_college,not_college,not_college,True,218
+238,"A 35-year-old female, married present, working as a maid or housekeeping cleaner. Located in NY.",maid or housekeeping cleaner,college,not_college,not_college,False,227
+239,"A 68-year-old female, divorced, working as a nursing assistant. Located in IN.",nursing assistant,not_college,not_college,not_college,True,223
+240,"A 61-year-old female, widowed, working as a carpenter. Located in PA.",carpenter,not_college,not_college,not_college,True,281
+241,"A 48-year-old female, married present, working as a retail salesperson. Located in IL.",retail salesperson,college,college,college,True,220
+242,"A 28-year-old male, never married, working as a bookkeeping accounting or auditing clerk. Located in OH.",bookkeeping accounting or auditing clerk,not_college,not_college,not_college,True,235
+243,"A 21-year-old male, never married, working as a civil engineer. Located in MA.",civil engineer,college,college,college,True,187
+244,"A 41-year-old male, never married, working as a computer occupation. Located in GA.",computer occupation,college,college,college,True,178
+245,"A 64-year-old male, married present, working as a police officer. Located in GA.",police officer,college,not_college,not_college,False,265
+246,"A 35-year-old male, never married, working as a software developer. Located in NC.",software developer,college,college,college,True,210
+247,"A 65-year-old male, married present, working as a software developer. Located in TX.",software developer,not_college,college,college,False,183
+248,"A 59-year-old male, married present, working as a project management specialist. Located in PA.",project management specialist,college,college,college,True,181
+249,"A 41-year-old female, married present, working as a computer occupation. Located in GA.",computer occupation,college,college,college,True,175
+250,"A 50-year-old female, married present, working as a maid or housekeeping cleaner. Located in CA.",maid or housekeeping cleaner,not_college,not_college,not_college,True,220
+251,"A 30-year-old male, married present, working as a industrial truck or tractor operator. Located in NY.",industrial truck or tractor operator,college,not_college,not_college,False,225
+252,"A 41-year-old male, married present, working as a miscellaneous agricultural worker. Located in MA.",miscellaneous agricultural worker,not_college,not_college,not_college,True,236
+253,"A 53-year-old female, married present, working as a electrician. Located in LA.",electrician,not_college,college,college,False,192
+254,"A 35-year-old male, married present, working as a postsecondary teacher. Located in NY.",postsecondary teacher,college,college,college,True,180
+255,"A 33-year-old male, never married, working as a computer support specialist. Located in AZ.",computer support specialist,college,college,college,True,178
+256,"A 50-year-old male, married present, working as a cashier. Located in NJ.",cashier,college,not_college,not_college,False,212
+257,"A 56-year-old male, married present, working as a licensed practical or licensed vocational nurse. Located in UT.",licensed practical or licensed vocational nurse,not_college,college,college,False,177
+258,"A 30-year-old male, never married, working as a business operations specialist. Located in CA.",business operations specialist,college,college,college,True,175
+259,"A 44-year-old male, married present, working as a engineer. Located in NC.",engineer,college,college,college,True,173
+260,"A 19-year-old male, never married, working as a personal financial advisor. Located in MS.",personal financial advisor,not_college,not_college,not_college,True,211
+261,"A 25-year-old male, never married, working as a cashier. Located in CT.",cashier,not_college,not_college,not_college,True,212
+262,"A 32-year-old male, married present, working as a electrician. Located in TN.",electrician,not_college,not_college,not_college,True,212
+263,"A 43-year-old female, married present, working as a laborer or freight stock or material mover. Located in NV.",laborer or freight stock or material mover,not_college,not_college,not_college,True,212
+264,"A 48-year-old female, divorced, working as a accountant or auditor. Located in PA.",accountant or auditor,college,college,college,True,178
+265,"A 72-year-old female, divorced, working as a first line supervisor of office or administrative support worker. Located in NE.",first line supervisor of office or administrative support worker,not_college,college,college,False,172
+266,"A 56-year-old female, married present, working as a teaching assistant. Located in CA.",teaching assistant,college,college,college,True,176
+267,"A 36-year-old male, married present, working as a teacher or instructor. Located in IN.",teacher or instructor,college,college,college,True,173
+268,"A 32-year-old male, married present, working as a nursing assistant. Located in NJ.",nursing assistant,not_college,not_college,not_college,True,210
+269,"A 82-year-old male, divorced, working as a shipping receiving or inventory clerk. Located in FL.",shipping receiving or inventory clerk,not_college,not_college,not_college,True,216
+270,"A 27-year-old male, never married, working as a childcare worker. Located in CA.",childcare worker,college,college,college,True,176
+271,"A 26-year-old male, never married, working as a laborer or freight stock or material mover. Located in IN.",laborer or freight stock or material mover,not_college,not_college,not_college,True,225
+272,"A 28-year-old female, married present, working as a accountant or auditor. Located in TX.",accountant or auditor,college,college,college,True,179
+273,"A 48-year-old female, married present, working as a teacher or instructor. Located in OR.",teacher or instructor,college,college,college,True,182
+274,"A 51-year-old male, never married, working as a customer service representative. Located in TX.",customer service representative,not_college,not_college,not_college,True,223
+275,"A 58-year-old male, married present, working as a sales representative wholesale or manufacturing. Located in MD.",sales representative wholesale or manufacturing,college,not_college,not_college,False,220
+276,"A 62-year-old male, married present, working as a production worker. Located in AZ.",production worker,college,not_college,not_college,False,220
+277,"A 41-year-old female, married present, working as a elementary or middle school teacher. Located in AL.",elementary or middle school teacher,college,college,college,True,181
+278,"A 50-year-old male, married present, working as a market research analyst or marketing specialist. Located in NE.",market research analyst or marketing specialist,not_college,college,college,False,177
+279,"A 60-year-old female, married present, working as a first line supervisor of non retail sales worker. Located in CA.",first line supervisor of non retail sales worker,college,college,college,True,181
+280,"A 68-year-old male, married present, working as a first line supervisor of retail sales worker. Located in NC.",first line supervisor of retail sales worker,not_college,college,college,False,179
+281,"A 59-year-old female, married present, working as a teacher or instructor. Located in TX.",teacher or instructor,college,college,college,True,176
+282,"A 50-year-old male, married present, working as a courier or messenger. Located in KY.",courier or messenger,not_college,not_college,not_college,True,218
+283,"A 35-year-old female, married present, working as a customer service representative. Located in PA.",customer service representative,not_college,not_college,not_college,True,214
+284,"A 41-year-old female, married present, working as a financial manager. Located in IL.",financial manager,college,college,college,True,176
+285,"A 27-year-old female, never married, working as a real estate broker or sales agent. Located in TX.",real estate broker or sales agent,college,college,college,True,176
+286,"A 61-year-old female, never married, working as a education or childcare administrator. Located in WI.",education or childcare administrator,not_college,college,college,False,175
+287,"A 66-year-old female, divorced, working as a office clerk general. Located in NH.",office clerk general,college,not_college,not_college,False,213
+288,"A 48-year-old female, married present, working as a stocker or order filler. Located in MI.",stocker or order filler,not_college,not_college,not_college,True,214
+289,"A 52-year-old male, married present, working as a janitor or building cleaner. Located in MD.",janitor or building cleaner,not_college,not_college,not_college,True,214
+290,"A 54-year-old female, never married, working as a cashier. Located in TN.",cashier,college,not_college,not_college,False,214
+291,"A 28-year-old female, never married, working as a accountant or auditor. Located in CA.",accountant or auditor,college,college,college,True,175
+292,"A 64-year-old female, divorced, working as a financial manager. Located in WI.",financial manager,not_college,college,college,False,179
+293,"A 48-year-old male, never married, working as a manager. Located in NY.",manager,not_college,college,college,False,173
+294,"A 28-year-old male, never married, working as a first line supervisor of retail sales worker. Located in DE.",first line supervisor of retail sales worker,not_college,college,college,False,176
+295,"A 56-year-old male, married present, working as a software developer. Located in TX.",software developer,college,college,college,True,177
+296,"A 34-year-old female, married present, working as a mathematical science occupation. Located in MI.",mathematical science occupation,college,college,college,True,178
+297,"A 52-year-old male, never married, working as a courier or messenger. Located in NY.",courier or messenger,not_college,not_college,not_college,True,218
+298,"A 59-year-old female, divorced, working as a physician. Located in MS.",physician,college,college,college,True,175
+299,"A 19-year-old female, never married, working as a painter or paperhanger. Located in IL.",painter or paperhanger,not_college,not_college,not_college,True,214
+300,"A 19-year-old female, never married, working as a maintenance or repair worker general. Located in FL.",maintenance or repair worker general,not_college,not_college,not_college,True,213
+301,"A 34-year-old female, divorced, working as a childcare worker. Located in FL.",childcare worker,not_college,college,college,False,183
+302,"A 29-year-old male, never married, working as a customer service representative. Located in TN.",customer service representative,not_college,not_college,not_college,True,222
+303,"A 54-year-old male, married present, working as a first line supervisor of office or administrative support worker. Located in MN.",first line supervisor of office or administrative support worker,college,college,college,True,184
+304,"A 36-year-old female, divorced, working as a assembler or fabricator. Located in CO.",assembler or fabricator,not_college,not_college,not_college,True,225
+305,"A 20-year-old female, never married, working as a cashier. Located in NC.",cashier,not_college,not_college,not_college,True,230
+306,"A 60-year-old female, married present, working as a painter or paperhanger. Located in CT.",painter or paperhanger,not_college,not_college,not_college,True,222
+307,"A 52-year-old male, married present, working as a retail salesperson. Located in CA.",retail salesperson,college,college,college,True,179
+308,"A 35-year-old female, married present, working as a first line supervisor of non retail sales worker. Located in NC.",first line supervisor of non retail sales worker,college,college,college,True,179
+309,"A 54-year-old male, divorced, working as a general or operations manager. Located in HI.",general or operations manager,not_college,college,college,False,177
+310,"A 58-year-old male, divorced, working as a clergy. Located in IL.",clergy,college,college,college,True,180
+311,"A 40-year-old female, never married, working as a management analyst. Located in SC.",management analyst,college,college,college,True,185
+312,"A 44-year-old male, married present, working as a construction laborer. Located in SD.",construction laborer,not_college,not_college,not_college,True,219
+313,"A 18-year-old male, never married, working as a customer service representative. Located in MI.",customer service representative,college,not_college,not_college,False,218
+314,"A 47-year-old female, married present, working as a maid or housekeeping cleaner. Located in CA.",maid or housekeeping cleaner,not_college,not_college,not_college,True,224
+315,"A 19-year-old male, never married, working as a industrial truck or tractor operator. Located in TX.",industrial truck or tractor operator,not_college,not_college,not_college,True,222
+316,"A 64-year-old female, married present, working as a first line supervisor of non retail sales worker. Located in SC.",first line supervisor of non retail sales worker,college,college,college,True,179
+317,"A 29-year-old female, never married, working as a sales representative wholesale or manufacturing. Located in MI.",sales representative wholesale or manufacturing,not_college,not_college,not_college,True,221
+318,"A 41-year-old male, married present, working as a civil engineer. Located in CO.",civil engineer,college,college,college,True,180
+319,"A 39-year-old female, never married, working as a sales representative wholesale or manufacturing. Located in TX.",sales representative wholesale or manufacturing,not_college,not_college,not_college,True,220
+320,"A 35-year-old male, married present, working as a assembler or fabricator. Located in MI.",assembler or fabricator,not_college,not_college,not_college,True,228
+321,"A 38-year-old female, married present, working as a cashier. Located in IN.",cashier,not_college,not_college,not_college,True,219
+322,"A 35-year-old male, never married, working as a accountant or auditor. Located in PA.",accountant or auditor,college,college,college,True,180
+323,"A 64-year-old female, never married, working as a driver sales worker or truck driver. Located in CO.",driver sales worker or truck driver,not_college,not_college,not_college,True,223
+324,"A 23-year-old male, never married, working as a construction manager. Located in CA.",construction manager,college,not_college,not_college,False,221
+325,"A 26-year-old female, married present, working as a cook. Located in PA.",cook,college,not_college,not_college,False,221
+326,"A 20-year-old female, never married, working as a cashier. Located in OH.",cashier,not_college,not_college,not_college,True,228
+327,"A 45-year-old male, divorced, working as a sales representative wholesale or manufacturing. Located in TX.",sales representative wholesale or manufacturing,college,not_college,not_college,False,219
+328,"A 36-year-old female, never married, working as a education or childcare administrator. Located in ME.",education or childcare administrator,not_college,college,college,False,181
+329,"A 58-year-old male, never married, working as a industrial truck or tractor operator. Located in NY.",industrial truck or tractor operator,not_college,not_college,not_college,True,219
+330,"A 36-year-old female, never married, working as a landscaping or groundskeeping worker. Located in CA.",landscaping or groundskeeping worker,not_college,not_college,not_college,True,220
+331,"A 83-year-old female, divorced, working as a laborer or freight stock or material mover. Located in FL.",laborer or freight stock or material mover,not_college,not_college,not_college,True,217
+332,"A 47-year-old female, divorced, working as a automotive service technician or mechanic. Located in OH.",automotive service technician or mechanic,not_college,not_college,not_college,True,218
+333,"A 62-year-old female, married present, working as a physician. Located in CA.",physician,college,college,college,True,179
+334,"A 46-year-old female, married present, working as a sales representative wholesale or manufacturing. Located in NY.",sales representative wholesale or manufacturing,college,not_college,not_college,False,219
+335,"A 62-year-old female, married present, working as a first line supervisor of office or administrative support worker. Located in IL.",first line supervisor of office or administrative support worker,college,college,college,True,179
+336,"A 29-year-old male, never married, working as a driver sales worker or truck driver. Located in TX.",driver sales worker or truck driver,not_college,not_college,not_college,True,221
+337,"A 62-year-old female, married present, working as a driver sales worker or truck driver. Located in IL.",driver sales worker or truck driver,not_college,not_college,not_college,True,220
+338,"A 63-year-old female, never married, working as a management analyst. Located in VA.",management analyst,not_college,college,college,False,178
+339,"A 60-year-old male, married present, working as a accountant or auditor. Located in OH.",accountant or auditor,not_college,college,college,False,180
+340,"A 21-year-old female, never married, working as a construction laborer. Located in VA.",construction laborer,not_college,not_college,not_college,True,225
+341,"A 48-year-old male, married present, working as a personal care aide. Located in GA.",personal care aide,not_college,not_college,not_college,True,224
+342,"A 36-year-old female, divorced, working as a first line supervisor of retail sales worker. Located in FL.",first line supervisor of retail sales worker,college,college,college,True,181
+343,"A 33-year-old female, married present, working as a elementary or middle school teacher. Located in IN.",elementary or middle school teacher,college,college,college,True,179
+344,"A 23-year-old female, never married, working as a secretary or administrative assistant. Located in NE.",secretary or administrative assistant,college,not_college,not_college,False,224
+345,"A 40-year-old female, married present, working as a accountant or auditor. Located in VA.",accountant or auditor,college,college,college,True,182
+346,"A 18-year-old male, never married, working as a driver sales worker or truck driver. Located in CA.",driver sales worker or truck driver,not_college,not_college,not_college,True,219
+347,"A 29-year-old female, never married, working as a production worker. Located in TX.",production worker,not_college,not_college,not_college,True,218
+348,"A 61-year-old female, married present, working as a bookkeeping accounting or auditing clerk. Located in MD.",bookkeeping accounting or auditing clerk,not_college,not_college,not_college,True,219
+349,"A 53-year-old male, divorced, working as a general or operations manager. Located in ID.",general or operations manager,not_college,college,college,False,181
+350,"A 38-year-old female, married present, working as a secretary or administrative assistant. Located in MS.",secretary or administrative assistant,not_college,not_college,not_college,True,214
+351,"A 64-year-old female, divorced, working as a customer service representative. Located in CT.",customer service representative,not_college,not_college,not_college,True,216
+352,"A 35-year-old male, married present, working as a human resources worker. Located in NC.",human resources worker,college,college,college,True,174
+353,"A 43-year-old female, married present, working as a security guard or gambling surveillance officer. Located in PA.",security guard or gambling surveillance officer,college,not_college,not_college,False,214
+354,"A 48-year-old female, never married, working as a manager. Located in NY.",manager,not_college,college,college,False,176
+355,"A 51-year-old female, married present, working as a stocker or order filler. Located in CA.",stocker or order filler,not_college,not_college,not_college,True,214
+356,"A 46-year-old female, married present, working as a manager. Located in NY.",manager,college,college,college,True,174
+357,"A 53-year-old male, never married, working as a office clerk general. Located in PA.",office clerk general,college,not_college,not_college,False,216
+358,"A 49-year-old female, married present, working as a general or operations manager. Located in OH.",general or operations manager,college,college,college,True,181
+359,"A 21-year-old female, never married, working as a sales representative of services. Located in MI.",sales representative of services,not_college,not_college,not_college,True,217
+360,"A 39-year-old male, married present, working as a miscellaneous agricultural worker. Located in SD.",miscellaneous agricultural worker,not_college,not_college,not_college,True,217
+361,"A 42-year-old female, married present, working as a secretary or administrative assistant. Located in CT.",secretary or administrative assistant,college,not_college,not_college,False,214
+362,"A 29-year-old female, married present, working as a manager. Located in CA.",manager,not_college,college,college,False,175
+363,"A 38-year-old male, never married, working as a human resources worker. Located in FL.",human resources worker,college,college,college,True,175
+364,"A 28-year-old female, married present, working as a software developer. Located in FL.",software developer,college,college,college,True,178
+365,"A 33-year-old male, divorced, working as a computer systems analyst. Located in GA.",computer systems analyst,not_college,college,college,False,177
+366,"A 45-year-old female, never married, working as a receptionist or information clerk. Located in IL.",receptionist or information clerk,not_college,not_college,not_college,True,215
+367,"A 52-year-old male, never married, working as a first line supervisor of production or operating worker. Located in FL.",first line supervisor of production or operating worker,college,not_college,not_college,False,216
+368,"A 38-year-old male, never married, working as a sales representative wholesale or manufacturing. Located in SC.",sales representative wholesale or manufacturing,not_college,not_college,not_college,True,213
+369,"A 40-year-old female, never married, working as a cashier. Located in OH.",cashier,not_college,not_college,not_college,True,215
+370,"A 46-year-old female, never married, working as a education or childcare administrator. Located in CA.",education or childcare administrator,college,college,college,True,176
+371,"A 51-year-old female, divorced, working as a licensed practical or licensed vocational nurse. Located in FL.",licensed practical or licensed vocational nurse,not_college,college,college,False,183
+372,"A 32-year-old female, never married, working as a property real estate or community association manager. Located in GA.",property real estate or community association manager,college,college,college,True,176
+373,"A 63-year-old male, married present, working as a project management specialist. Located in KY.",project management specialist,college,college,college,True,174
+374,"A 29-year-old male, never married, working as a clergy. Located in CA.",clergy,not_college,college,college,False,176
+375,"A 46-year-old male, never married, working as a stocker or order filler. Located in FL.",stocker or order filler,college,not_college,not_college,False,215
+376,"A 39-year-old female, divorced, working as a construction laborer. Located in OK.",construction laborer,not_college,not_college,not_college,True,216
+377,"A 84-year-old female, widowed, working as a secretary or administrative assistant. Located in WV.",secretary or administrative assistant,college,not_college,not_college,False,215
+378,"A 21-year-old female, never married, working as a waiter or waitress. Located in PA.",waiter or waitress,not_college,not_college,not_college,True,216
+379,"A 27-year-old female, married present, working as a computer occupation. Located in CA.",computer occupation,not_college,college,college,False,175
+380,"A 22-year-old male, never married, working as a construction laborer. Located in NE.",construction laborer,not_college,not_college,not_college,True,216
+381,"A 27-year-old female, married present, working as a personal care aide. Located in TX.",personal care aide,not_college,not_college,not_college,True,216
+382,"A 32-year-old female, married present, working as a laborer or freight stock or material mover. Located in MT.",laborer or freight stock or material mover,not_college,not_college,not_college,True,213
+383,"A 63-year-old male, divorced, working as a customer service representative. Located in WI.",customer service representative,not_college,not_college,not_college,True,215
+384,"A 20-year-old female, never married, working as a cashier. Located in CA.",cashier,college,not_college,not_college,False,214
+385,"A 32-year-old female, married present, working as a secretary or administrative assistant. Located in CA.",secretary or administrative assistant,college,not_college,not_college,False,220
+386,"A 74-year-old male, never married, working as a accountant or auditor. Located in CA.",accountant or auditor,college,college,college,True,176
+387,"A 28-year-old female, married present, working as a management analyst. Located in PA.",management analyst,college,college,college,True,177
+388,"A 49-year-old male, never married, working as a accountant or auditor. Located in MA.",accountant or auditor,college,college,college,True,176
+389,"A 20-year-old female, never married, working as a production worker. Located in OH.",production worker,not_college,not_college,not_college,True,216
+390,"A 56-year-old male, divorced, working as a personal financial advisor. Located in CA.",personal financial advisor,not_college,college,college,False,177
+391,"A 53-year-old female, married present, working as a security guard or gambling surveillance officer. Located in NJ.",security guard or gambling surveillance officer,college,not_college,not_college,False,215
+392,"A 40-year-old male, never married, working as a electrician. Located in MD.",electrician,not_college,college,college,False,177
+393,"A 44-year-old female, married present, working as a teacher or instructor. Located in WA.",teacher or instructor,college,college,college,True,173
+394,"A 31-year-old female, married present, working as a production worker. Located in SC.",production worker,not_college,not_college,not_college,True,214
+395,"A 39-year-old male, married present, working as a personal care aide. Located in CA.",personal care aide,not_college,not_college,not_college,True,214
+396,"A 50-year-old male, married present, working as a manager. Located in SC.",manager,college,college,college,True,177
+397,"A 41-year-old female, divorced, working as a maintenance or repair worker general. Located in TN.",maintenance or repair worker general,not_college,not_college,not_college,True,214
+398,"A 45-year-old male, married present, working as a engineer. Located in CA.",engineer,college,college,college,True,173
+399,"A 51-year-old female, married present, working as a market research analyst or marketing specialist. Located in UT.",market research analyst or marketing specialist,college,college,college,True,178
+400,"A 34-year-old male, married present, working as a customer service representative. Located in CA.",customer service representative,not_college,college,college,False,176
+401,"A 48-year-old female, married present, working as a project management specialist. Located in NC.",project management specialist,not_college,college,college,False,179
+402,"A 53-year-old male, married present, working as a assembler or fabricator. Located in MN.",assembler or fabricator,college,not_college,not_college,False,214
+403,"A 49-year-old female, married present, working as a financial manager. Located in NC.",financial manager,college,college,college,True,176
+404,"A 73-year-old male, separated, working as a bookkeeping accounting or auditing clerk. Located in NY.",bookkeeping accounting or auditing clerk,college,not_college,not_college,False,214
+405,"A 57-year-old male, married present, working as a first line supervisor of retail sales worker. Located in CA.",first line supervisor of retail sales worker,college,college,college,True,176
+406,"A 40-year-old male, divorced, working as a retail salesperson. Located in AR.",retail salesperson,not_college,college,college,False,177
+407,"A 60-year-old male, married present, working as a first line supervisor of production or operating worker. Located in NJ.",first line supervisor of production or operating worker,not_college,college,college,False,175
+408,"A 41-year-old female, married present, working as a automotive service technician or mechanic. Located in CA.",automotive service technician or mechanic,not_college,not_college,not_college,True,216
+409,"A 22-year-old male, never married, working as a nursing assistant. Located in CA.",nursing assistant,not_college,not_college,not_college,True,216
+410,"A 49-year-old female, married present, working as a real estate broker or sales agent. Located in AZ.",real estate broker or sales agent,not_college,college,college,False,177
+411,"A 60-year-old female, divorced, working as a financial manager. Located in TX.",financial manager,college,college,college,True,175
+412,"A 26-year-old male, married present, working as a stocker or order filler. Located in AL.",stocker or order filler,not_college,not_college,not_college,True,213
+413,"A 64-year-old female, married present, working as a management analyst. Located in MD.",management analyst,college,college,college,True,177
+414,"A 56-year-old male, married present, working as a construction laborer. Located in NJ.",construction laborer,not_college,not_college,not_college,True,215
+415,"A 59-year-old male, married present, working as a cashier. Located in FL.",cashier,college,not_college,not_college,False,212
+416,"A 34-year-old female, married present, working as a financial manager. Located in CT.",financial manager,college,college,college,True,176
+417,"A 34-year-old male, married present, working as a customer service representative. Located in NJ.",customer service representative,not_college,college,college,False,174
+418,"A 50-year-old female, married present, working as a manager. Located in CA.",manager,not_college,college,college,False,180
+419,"A 62-year-old female, married present, working as a driver sales worker or truck driver. Located in ME.",driver sales worker or truck driver,not_college,not_college,not_college,True,215
+420,"A 68-year-old female, married present, working as a nursing assistant. Located in IN.",nursing assistant,not_college,not_college,not_college,True,216
+421,"A 48-year-old female, married present, working as a software developer. Located in KY.",software developer,college,college,college,True,178
+422,"A 38-year-old female, never married, working as a teaching assistant. Located in CT.",teaching assistant,college,college,college,True,174
+423,"A 62-year-old male, married present, working as a software developer. Located in MO.",software developer,not_college,college,college,False,177
+424,"A 41-year-old female, married present, working as a teaching assistant. Located in NY.",teaching assistant,college,college,college,True,177
+425,"A 45-year-old female, married present, working as a police officer. Located in FL.",police officer,not_college,college,college,False,179
+426,"A 60-year-old male, divorced, working as a business operations specialist. Located in FL.",business operations specialist,not_college,college,college,False,178
+427,"A 55-year-old male, married present, working as a civil engineer. Located in AL.",civil engineer,college,college,college,True,176
+428,"A 53-year-old male, divorced, working as a manager. Located in IN.",manager,not_college,college,college,False,178
+429,"A 50-year-old female, married present, working as a registered nurse. Located in TX.",registered nurse,college,college,college,True,180
+430,"A 48-year-old male, divorced, working as a general or operations manager. Located in NY.",general or operations manager,college,college,college,True,176
+431,"A 59-year-old male, never married, working as a courier or messenger. Located in NC.",courier or messenger,not_college,not_college,not_college,True,216
+432,"A 29-year-old female, married present, working as a computer systems analyst. Located in IA.",computer systems analyst,college,college,college,True,174
+433,"A 63-year-old female, married present, working as a engineer. Located in IL.",engineer,college,college,college,True,177
+434,"A 41-year-old male, married present, working as a elementary or middle school teacher. Located in CA.",elementary or middle school teacher,college,college,college,True,178
+435,"A 37-year-old male, never married, working as a customer service representative. Located in CA.",customer service representative,not_college,college,college,False,176
+436,"A 63-year-old male, never married, working as a physician. Located in CA.",physician,college,college,college,True,176
+437,"A 42-year-old male, married present, working as a clergy. Located in CT.",clergy,college,college,college,True,178
+438,"A 41-year-old male, married present, working as a laborer or freight stock or material mover. Located in WA.",laborer or freight stock or material mover,college,not_college,not_college,False,215
+439,"A 28-year-old male, never married, working as a teaching assistant. Located in WA.",teaching assistant,college,college,college,True,177
+440,"A 34-year-old female, never married, working as a receptionist or information clerk. Located in NV.",receptionist or information clerk,not_college,not_college,not_college,True,213
+441,"A 26-year-old female, married present, working as a driver sales worker or truck driver. Located in ID.",driver sales worker or truck driver,not_college,not_college,not_college,True,217
+442,"A 45-year-old female, married present, working as a inspector tester sorter sampler or weigher. Located in TX.",inspector tester sorter sampler or weigher,not_college,not_college,not_college,True,216
+443,"A 42-year-old male, never married, working as a human resources worker. Located in TX.",human resources worker,college,college,college,True,175
+444,"A 36-year-old male, married present, working as a chief executive. Located in MT.",chief executive,not_college,college,college,False,176
+445,"A 45-year-old male, married present, working as a computer support specialist. Located in PA.",computer support specialist,not_college,college,college,False,175
+446,"A 59-year-old male, married present, working as a engineering technologist or technician. Located in VA.",engineering technologist or technician,college,college,college,True,177
+447,"A 62-year-old female, married present, working as a receptionist or information clerk. Located in SC.",receptionist or information clerk,not_college,not_college,not_college,True,214
+448,"A 45-year-old female, married present, working as a police officer. Located in CA.",police officer,college,college,college,True,178
+449,"A 51-year-old male, married present, working as a accountant or auditor. Located in PA.",accountant or auditor,college,college,college,True,176
+450,"A 27-year-old female, never married, working as a electrician. Located in TX.",electrician,not_college,college,college,False,177
+451,"A 58-year-old male, married present, working as a construction laborer. Located in IL.",construction laborer,not_college,not_college,not_college,True,214
+452,"A 19-year-old male, never married, working as a automotive service technician or mechanic. Located in VA.",automotive service technician or mechanic,not_college,not_college,not_college,True,214
+453,"A 53-year-old male, married present, working as a waiter or waitress. Located in PR.",waiter or waitress,not_college,not_college,not_college,True,214
+454,"A 41-year-old male, divorced, working as a construction manager. Located in NY.",construction manager,not_college,college,college,False,176
+455,"A 40-year-old female, married present, working as a elementary or middle school teacher. Located in AZ.",elementary or middle school teacher,college,college,college,True,177
+456,"A 45-year-old male, married present, working as a janitor or building cleaner. Located in NC.",janitor or building cleaner,college,not_college,not_college,False,215
+457,"A 32-year-old male, never married, working as a electrician. Located in NY.",electrician,college,college,college,True,176
+458,"A 40-year-old male, married present, working as a police officer. Located in WV.",police officer,not_college,not_college,not_college,True,215
+459,"A 62-year-old female, divorced, working as a insurance sales agent. Located in MN.",insurance sales agent,college,not_college,not_college,False,218
+460,"A 28-year-old male, never married, working as a manager. Located in NM.",manager,not_college,college,college,False,177
+461,"A 46-year-old male, married present, working as a laborer or freight stock or material mover. Located in CA.",laborer or freight stock or material mover,not_college,not_college,not_college,True,217
+462,"A 40-year-old female, divorced, working as a sales representative of services. Located in TX.",sales representative of services,not_college,not_college,not_college,True,214
+463,"A 23-year-old female, never married, working as a janitor or building cleaner. Located in PA.",janitor or building cleaner,not_college,not_college,not_college,True,213
+464,"A 48-year-old female, divorced, working as a project management specialist. Located in CA.",project management specialist,college,college,college,True,176
+465,"A 47-year-old female, divorced, working as a software developer. Located in NY.",software developer,college,college,college,True,175
+466,"A 30-year-old female, married present, working as a engineering technologist or technician. Located in NJ.",engineering technologist or technician,college,college,college,True,177
+467,"A 35-year-old female, married present, working as a accountant or auditor. Located in OH.",accountant or auditor,college,college,college,True,178
+468,"A 21-year-old male, never married, working as a courier or messenger. Located in CA.",courier or messenger,not_college,not_college,not_college,True,217
+469,"A 41-year-old female, married present, working as a manager. Located in NC.",manager,college,college,college,True,176
+470,"A 31-year-old male, never married, working as a sales representative wholesale or manufacturing. Located in OH.",sales representative wholesale or manufacturing,not_college,not_college,not_college,True,214
+471,"A 52-year-old female, married present, working as a police officer. Located in CA.",police officer,college,college,college,True,176
+472,"A 22-year-old male, never married, working as a first line supervisor of retail sales worker. Located in FL.",first line supervisor of retail sales worker,not_college,not_college,not_college,True,215
+473,"A 33-year-old female, never married, working as a stocker or order filler. Located in MD.",stocker or order filler,not_college,not_college,not_college,True,217
+474,"A 34-year-old female, never married, working as a driver sales worker or truck driver. Located in OH.",driver sales worker or truck driver,college,not_college,not_college,False,216
+475,"A 28-year-old male, never married, working as a engineer. Located in NM.",engineer,not_college,college,college,False,178
+476,"A 25-year-old female, married present, working as a teacher or instructor. Located in TX.",teacher or instructor,college,college,college,True,177
+477,"A 29-year-old male, never married, working as a production worker. Located in MO.",production worker,college,not_college,not_college,False,214
+478,"A 49-year-old female, married present, working as a management analyst. Located in NM.",management analyst,college,college,college,True,178
+479,"A 59-year-old male, married present, working as a receptionist or information clerk. Located in TX.",receptionist or information clerk,not_college,not_college,not_college,True,214
+480,"A 57-year-old female, married present, working as a mathematical science occupation. Located in MA.",mathematical science occupation,college,college,college,True,181
+481,"A 32-year-old female, divorced, working as a mathematical science occupation. Located in LA.",mathematical science occupation,college,college,college,True,181
+482,"A 58-year-old male, divorced, working as a manager. Located in ME.",manager,college,college,college,True,177
+483,"A 53-year-old female, married present, working as a assembler or fabricator. Located in AZ.",assembler or fabricator,college,not_college,not_college,False,217
+484,"A 26-year-old female, never married, working as a maintenance or repair worker general. Located in IL.",maintenance or repair worker general,not_college,not_college,not_college,True,213
+485,"A 52-year-old male, never married, working as a driver sales worker or truck driver. Located in IN.",driver sales worker or truck driver,not_college,not_college,not_college,True,214
+486,"A 62-year-old male, divorced, working as a driver sales worker or truck driver. Located in OH.",driver sales worker or truck driver,not_college,not_college,not_college,True,213
+487,"A 27-year-old female, married present, working as a mathematical science occupation. Located in NJ.",mathematical science occupation,college,college,college,True,182
+488,"A 35-year-old male, never married, working as a civil engineer. Located in TN.",civil engineer,not_college,college,college,False,176
+489,"A 46-year-old male, divorced, working as a cashier. Located in WI.",cashier,not_college,not_college,not_college,True,213
+490,"A 60-year-old female, married present, working as a financial manager. Located in NC.",financial manager,college,college,college,True,176
+491,"A 21-year-old female, never married, working as a janitor or building cleaner. Located in MA.",janitor or building cleaner,not_college,not_college,not_college,True,218
+492,"A 53-year-old male, never married, working as a assembler or fabricator. Located in FL.",assembler or fabricator,not_college,not_college,not_college,True,215
+493,"A 44-year-old female, married present, working as a maintenance or repair worker general. Located in NY.",maintenance or repair worker general,not_college,not_college,not_college,True,219
+494,"A 44-year-old male, never married, working as a police officer. Located in DE.",police officer,not_college,college,college,False,177
+495,"A 40-year-old male, married present, working as a sales representative wholesale or manufacturing. Located in CA.",sales representative wholesale or manufacturing,college,college,college,True,176
+496,"A 42-year-old female, married present, working as a assembler or fabricator. Located in MD.",assembler or fabricator,college,not_college,not_college,False,214
+497,"A 37-year-old male, married present, working as a customer service representative. Located in CA.",customer service representative,not_college,college,college,False,179
+498,"A 63-year-old female, divorced, working as a industrial truck or tractor operator. Located in PA.",industrial truck or tractor operator,not_college,not_college,not_college,True,215
+499,"A 42-year-old male, married present, working as a financial manager. Located in TX.",financial manager,college,college,college,True,174
+500,"A 33-year-old male, divorced, working as a inspector tester sorter sampler or weigher. Located in MA.",inspector tester sorter sampler or weigher,not_college,not_college,not_college,True,221
+501,"A 45-year-old male, married present, working as a production worker. Located in MD.",production worker,not_college,not_college,not_college,True,217
+502,"A 31-year-old female, married present, working as a police officer. Located in WI.",police officer,college,college,college,True,179
+503,"A 49-year-old female, never married, working as a human resources worker. Located in OH.",human resources worker,college,college,college,True,178
+504,"A 36-year-old male, married present, working as a management analyst. Located in NY.",management analyst,not_college,college,college,False,192
+505,"A 59-year-old female, married present, working as a education or childcare administrator. Located in FL.",education or childcare administrator,college,college,college,True,176
+506,"A 51-year-old female, married present, working as a maid or housekeeping cleaner. Located in SC.",maid or housekeeping cleaner,not_college,not_college,not_college,True,217
+507,"A 69-year-old male, never married, working as a customer service representative. Located in AZ.",customer service representative,college,not_college,not_college,False,215
+508,"A 18-year-old male, never married, working as a construction laborer. Located in IL.",construction laborer,not_college,not_college,not_college,True,216
+509,"A 85-year-old female, married present, working as a carpenter. Located in CA.",carpenter,not_college,college,college,False,177
+510,"A 41-year-old male, married present, working as a construction manager. Located in NJ.",construction manager,college,college,college,True,177
+511,"A 47-year-old male, married present, working as a customer service representative. Located in NV.",customer service representative,not_college,college,college,False,178
+512,"A 36-year-old female, divorced, working as a secretary or administrative assistant. Located in MA.",secretary or administrative assistant,not_college,not_college,not_college,True,214
+513,"A 27-year-old male, never married, working as a secondary school teacher. Located in OH.",secondary school teacher,college,college,college,True,176
+514,"A 31-year-old female, married present, working as a financial manager. Located in NJ.",financial manager,not_college,college,college,False,178
+515,"A 50-year-old male, married present, working as a construction manager. Located in NY.",construction manager,college,college,college,True,177
+516,"A 33-year-old male, never married, working as a software developer. Located in CA.",software developer,college,college,college,True,178
+517,"A 46-year-old female, divorced, working as a first line supervisor of office or administrative support worker. Located in TX.",first line supervisor of office or administrative support worker,college,college,college,True,177
+518,"A 50-year-old female, married present, working as a physician. Located in PA.",physician,college,college,college,True,178
+519,"A 25-year-old male, never married, working as a customer service representative. Located in MN.",customer service representative,not_college,not_college,not_college,True,217
+520,"A 47-year-old male, never married, working as a accountant or auditor. Located in FL.",accountant or auditor,not_college,college,college,False,181
+521,"A 53-year-old male, married present, working as a general or operations manager. Located in NH.",general or operations manager,college,college,college,True,175
+522,"A 54-year-old female, married present, working as a business operations specialist. Located in MI.",business operations specialist,college,college,college,True,175
+523,"A 52-year-old male, married present, working as a real estate broker or sales agent. Located in CA.",real estate broker or sales agent,not_college,college,college,False,177
+524,"A 40-year-old female, never married, working as a maid or housekeeping cleaner. Located in CA.",maid or housekeeping cleaner,not_college,not_college,not_college,True,216
+525,"A 60-year-old male, divorced, working as a production worker. Located in CO.",production worker,college,not_college,not_college,False,213
+526,"A 43-year-old male, married present, working as a computer occupation. Located in TX.",computer occupation,college,college,college,True,176
+527,"A 33-year-old female, married present, working as a cashier. Located in FL.",cashier,not_college,not_college,not_college,True,214
+528,"A 30-year-old female, married present, working as a food service manager. Located in NC.",food service manager,college,college,college,True,176
+529,"A 26-year-old female, never married, working as a maintenance or repair worker general. Located in CA.",maintenance or repair worker general,not_college,not_college,not_college,True,215
+530,"A 23-year-old female, never married, working as a maintenance or repair worker general. Located in MN.",maintenance or repair worker general,not_college,not_college,not_college,True,215
+531,"A 28-year-old female, divorced, working as a receptionist or information clerk. Located in GA.",receptionist or information clerk,not_college,not_college,not_college,True,215
+532,"A 51-year-old female, divorced, working as a painter or paperhanger. Located in WI.",painter or paperhanger,not_college,not_college,not_college,True,216
+533,"A 61-year-old female, widowed, working as a elementary or middle school teacher. Located in TX.",elementary or middle school teacher,college,college,college,True,177
+534,"A 38-year-old female, married present, working as a secondary school teacher. Located in NJ.",secondary school teacher,college,college,college,True,176
+535,"A 54-year-old female, divorced, working as a janitor or building cleaner. Located in CA.",janitor or building cleaner,not_college,not_college,not_college,True,218
+536,"A 20-year-old female, never married, working as a market research analyst or marketing specialist. Located in GA.",market research analyst or marketing specialist,college,not_college,not_college,False,214
+537,"A 54-year-old male, married present, working as a construction manager. Located in IL.",construction manager,not_college,college,college,False,176
+538,"A 49-year-old male, never married, working as a stocker or order filler. Located in IA.",stocker or order filler,not_college,not_college,not_college,True,216
+539,"A 46-year-old female, never married, working as a insurance sales agent. Located in FL.",insurance sales agent,college,not_college,not_college,False,213
+540,"A 26-year-old female, married present, working as a painter or paperhanger. Located in NY.",painter or paperhanger,not_college,not_college,not_college,True,215
+541,"A 71-year-old female, never married, working as a accountant or auditor. Located in CA.",accountant or auditor,college,college,college,True,177
+542,"A 53-year-old male, divorced, working as a food service manager. Located in TN.",food service manager,college,not_college,not_college,False,216
+543,"A 65-year-old female, never married, working as a stocker or order filler. Located in PA.",stocker or order filler,not_college,not_college,not_college,True,217
+544,"A 57-year-old female, never married, working as a stocker or order filler. Located in PR.",stocker or order filler,college,not_college,not_college,False,217
+545,"A 43-year-old female, married present, working as a computer occupation. Located in GA.",computer occupation,college,college,college,True,176
+546,"A 32-year-old female, never married, working as a janitor or building cleaner. Located in PR.",janitor or building cleaner,not_college,not_college,not_college,True,217
+547,"A 24-year-old female, never married, working as a inspector tester sorter sampler or weigher. Located in GA.",inspector tester sorter sampler or weigher,not_college,not_college,not_college,True,214
+548,"A 88-year-old female, married present, working as a sales representative wholesale or manufacturing. Located in WA.",sales representative wholesale or manufacturing,college,not_college,not_college,False,219
+549,"A 22-year-old female, never married, working as a construction laborer. Located in MI.",construction laborer,not_college,not_college,not_college,True,214
+550,"A 52-year-old female, divorced, working as a elementary or middle school teacher. Located in CO.",elementary or middle school teacher,college,college,college,True,178
+551,"A 46-year-old female, married present, working as a computer occupation. Located in OH.",computer occupation,college,college,college,True,175
+552,"A 47-year-old male, married present, working as a courier or messenger. Located in MD.",courier or messenger,not_college,not_college,not_college,True,216
+553,"A 33-year-old female, married present, working as a chief executive. Located in FL.",chief executive,not_college,college,college,False,182
+554,"A 62-year-old male, never married, working as a postsecondary teacher. Located in NY.",postsecondary teacher,college,college,college,True,179
+555,"A 74-year-old female, married present, working as a driver sales worker or truck driver. Located in WA.",driver sales worker or truck driver,not_college,not_college,not_college,True,217
+556,"A 64-year-old female, divorced, working as a accountant or auditor. Located in OR.",accountant or auditor,not_college,college,college,False,176
+557,"A 48-year-old female, divorced, working as a electrician. Located in TX.",electrician,not_college,not_college,not_college,True,217
+558,"A 30-year-old female, married present, working as a computer occupation. Located in FL.",computer occupation,college,college,college,True,179
+559,"A 59-year-old female, widowed, working as a janitor or building cleaner. Located in OK.",janitor or building cleaner,college,not_college,not_college,False,223
+560,"A 51-year-old male, married present, working as a office clerk general. Located in TX.",office clerk general,not_college,not_college,not_college,True,218
+561,"A 56-year-old male, married present, working as a software developer. Located in MO.",software developer,college,college,college,True,180
+562,"A 38-year-old male, married present, working as a mathematical science occupation. Located in MN.",mathematical science occupation,college,college,college,True,179
+563,"A 55-year-old male, divorced, working as a mathematical science occupation. Located in GA.",mathematical science occupation,college,college,college,True,179
+564,"A 58-year-old male, married present, working as a insurance sales agent. Located in TX.",insurance sales agent,not_college,not_college,not_college,True,222
+565,"A 46-year-old male, married present, working as a first line supervisor of non retail sales worker. Located in PA.",first line supervisor of non retail sales worker,college,college,college,True,180
+566,"A 63-year-old female, married present, working as a production worker. Located in GA.",production worker,not_college,not_college,not_college,True,224
+567,"A 60-year-old female, married present, working as a accountant or auditor. Located in NJ.",accountant or auditor,not_college,college,college,False,177
+568,"A 50-year-old female, married present, working as a bookkeeping accounting or auditing clerk. Located in CA.",bookkeeping accounting or auditing clerk,college,not_college,not_college,False,217
+569,"A 40-year-old male, married present, working as a retail salesperson. Located in TX.",retail salesperson,not_college,college,college,False,177
+570,"A 63-year-old female, married present, working as a first line supervisor of office or administrative support worker. Located in FL.",first line supervisor of office or administrative support worker,not_college,college,college,False,180
+571,"A 45-year-old male, married present, working as a security guard or gambling surveillance officer. Located in TX.",security guard or gambling surveillance officer,college,not_college,not_college,False,224
+572,"A 20-year-old male, never married, working as a retail salesperson. Located in GA.",retail salesperson,not_college,not_college,not_college,True,219
+573,"A 44-year-old female, divorced, working as a childcare worker. Located in TX.",childcare worker,not_college,college,college,False,184
+574,"A 33-year-old female, never married, working as a inspector tester sorter sampler or weigher. Located in MI.",inspector tester sorter sampler or weigher,not_college,not_college,not_college,True,215
+575,"A 33-year-old female, never married, working as a management analyst. Located in CA.",management analyst,not_college,college,college,False,177
+576,"A 30-year-old female, never married, working as a registered nurse. Located in OH.",registered nurse,college,college,college,True,176
+577,"A 47-year-old male, married present, working as a food service manager. Located in CA.",food service manager,not_college,college,college,False,177
+578,"A 52-year-old female, married present, working as a childcare worker. Located in IN.",childcare worker,not_college,college,college,False,177
+579,"A 57-year-old female, married present, working as a painter or paperhanger. Located in OR.",painter or paperhanger,not_college,not_college,not_college,True,214
+580,"A 31-year-old female, married present, working as a insurance sales agent. Located in MO.",insurance sales agent,not_college,not_college,not_college,True,221
+581,"A 32-year-old female, married present, working as a construction laborer. Located in OH.",construction laborer,not_college,not_college,not_college,True,216
+582,"A 43-year-old male, married present, working as a shipping receiving or inventory clerk. Located in IL.",shipping receiving or inventory clerk,not_college,not_college,not_college,True,217
+583,"A 63-year-old female, widowed, working as a assembler or fabricator. Located in OH.",assembler or fabricator,not_college,not_college,not_college,True,218
+584,"A 25-year-old male, married present, working as a retail salesperson. Located in TX.",retail salesperson,not_college,not_college,not_college,True,214
+585,"A 28-year-old female, never married, working as a business operations specialist. Located in WI.",business operations specialist,college,college,college,True,176
+586,"A 36-year-old male, married present, working as a personal care aide. Located in KS.",personal care aide,not_college,not_college,not_college,True,214
+587,"A 63-year-old female, married present, working as a elementary or middle school teacher. Located in NY.",elementary or middle school teacher,college,college,college,True,176
+588,"A 39-year-old female, never married, working as a driver sales worker or truck driver. Located in TX.",driver sales worker or truck driver,college,not_college,not_college,False,213
+589,"A 72-year-old male, separated, working as a first line supervisor of non retail sales worker. Located in NY.",first line supervisor of non retail sales worker,not_college,college,college,False,174
+590,"A 34-year-old male, married present, working as a software developer. Located in NJ.",software developer,college,college,college,True,176
+591,"A 38-year-old female, never married, working as a maid or housekeeping cleaner. Located in IL.",maid or housekeeping cleaner,not_college,not_college,not_college,True,215
+592,"A 50-year-old male, married present, working as a clergy. Located in OH.",clergy,college,college,college,True,175
+593,"A 48-year-old female, married present, working as a automotive service technician or mechanic. Located in IL.",automotive service technician or mechanic,not_college,not_college,not_college,True,214
+594,"A 18-year-old male, never married, working as a chief executive. Located in CA.",chief executive,college,college,college,True,177
+595,"A 36-year-old male, never married, working as a real estate broker or sales agent. Located in IL.",real estate broker or sales agent,college,college,college,True,184
+596,"A 73-year-old female, married present, working as a receptionist or information clerk. Located in DE.",receptionist or information clerk,not_college,not_college,not_college,True,223
+597,"A 36-year-old female, never married, working as a manager. Located in NY.",manager,college,college,college,True,176
+598,"A 43-year-old female, married present, working as a painter or paperhanger. Located in CA.",painter or paperhanger,not_college,not_college,not_college,True,217
+599,"A 34-year-old male, married present, working as a general or operations manager. Located in TX.",general or operations manager,college,college,college,True,176
+600,"A 29-year-old female, never married, working as a security guard or gambling surveillance officer. Located in CA.",security guard or gambling surveillance officer,not_college,not_college,not_college,True,216
+601,"A 30-year-old male, never married, working as a construction laborer. Located in TN.",construction laborer,not_college,not_college,not_college,True,218
+602,"A 49-year-old male, married present, working as a customer service representative. Located in MN.",customer service representative,college,not_college,not_college,False,214
+603,"A 60-year-old male, married present, working as a courier or messenger. Located in AL.",courier or messenger,college,not_college,not_college,False,214
+604,"A 50-year-old female, married present, working as a maid or housekeeping cleaner. Located in IA.",maid or housekeeping cleaner,not_college,not_college,not_college,True,217
+605,"A 45-year-old female, never married, working as a cashier. Located in TN.",cashier,college,not_college,not_college,False,215
+606,"A 62-year-old male, married present, working as a first line supervisor of production or operating worker. Located in TX.",first line supervisor of production or operating worker,not_college,not_college,not_college,True,213
+607,"A 23-year-old male, never married, working as a customer service representative. Located in CA.",customer service representative,not_college,not_college,not_college,True,213
+608,"A 53-year-old female, married present, working as a janitor or building cleaner. Located in MD.",janitor or building cleaner,not_college,not_college,not_college,True,215
+609,"A 53-year-old male, married present, working as a security guard or gambling surveillance officer. Located in CA.",security guard or gambling surveillance officer,college,not_college,not_college,False,212
+610,"A 62-year-old male, married present, working as a construction manager. Located in OH.",construction manager,not_college,college,college,False,177
+611,"A 63-year-old female, married present, working as a security guard or gambling surveillance officer. Located in SC.",security guard or gambling surveillance officer,not_college,not_college,not_college,True,213
+612,"A 50-year-old female, married present, working as a computer systems analyst. Located in WA.",computer systems analyst,not_college,college,college,False,177
+613,"A 60-year-old male, divorced, working as a inspector tester sorter sampler or weigher. Located in CA.",inspector tester sorter sampler or weigher,college,not_college,not_college,False,214
+614,"A 25-year-old female, never married, working as a elementary or middle school teacher. Located in TX.",elementary or middle school teacher,college,college,college,True,175

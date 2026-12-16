@@ -5,3 +5,4 @@ Nano 4B few-shot,-0.0049,72,75,0.869
 Nano 30B zero-shot (reasoning on),0.0211,64,51,0.2631
 Nano 30B few-shot (reasoning on),-0.0846,54,106,0.0
 Nano 30B zero-shot (reasoning off),0.026,66,50,0.1634
+Nano 4B fine-tuned (LoRA),0.0033,49,47,0.9188

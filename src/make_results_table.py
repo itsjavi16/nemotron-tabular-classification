@@ -84,9 +84,10 @@ def main() -> None:
 
 def plot(table: pd.DataFrame) -> None:
     t = table.sort_values("accuracy")
-    llm_color, ml_color = "#257de0", "#f47230"
-    colors = [ml_color if m in BASELINES else llm_color for m in t["model"]]
-    fig, ax = plt.subplots(figsize=(8, 3.8), dpi=150)
+    llm_color, ml_color, ft_color = "#257de0", "#f47230", "#00b894"
+    fine_tuned = set(OPTIONAL_LLM_RUNS)
+    colors = [ml_color if m in BASELINES else ft_color if m in fine_tuned else llm_color for m in t["model"]]
+    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=150)
     y = range(len(t))
     ax.hlines(y, t["acc_ci_low"], t["acc_ci_high"], color="#9c9c9c", lw=2, zorder=1)
     ax.scatter(t["accuracy"], y, color=colors, s=70, zorder=2, edgecolor="white", linewidth=2)
@@ -103,6 +104,8 @@ def plot(table: pd.DataFrame) -> None:
     ax.spines["bottom"].set_color("#cccccc")
     ax.set_xlabel("Test accuracy (615 rows), bars = 95% confidence interval", fontsize=9, color="#666666")
     ax.scatter([], [], color=llm_color, label="Nemotron Nano (prompted only, no fine-tuning)")
+    if any(m in fine_tuned for m in t["model"]):
+        ax.scatter([], [], color=ft_color, label="Nemotron Nano 4B, LoRA fine-tuned (1,000 rows)")
     ax.scatter([], [], color=ml_color, label="Classical ML (trained on 2,460 rows)")
     ax.legend(loc="upper left", fontsize=8, frameon=False)
     ax.set_title("Education-level classification: Nemotron Nano vs. classical ML",

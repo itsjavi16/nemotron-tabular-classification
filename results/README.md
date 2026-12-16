@@ -31,14 +31,14 @@ Columns include the true label, the predicted label, the model's reasoning trace
 - **04 Nano 30B:** `cm_nano_30b_zero-shot.png`, `cm_nano_30b_few-shot.png`, `cm_nano_30b_reasoning_off.png`, `week4_accuracy_by_difficulty.png`, `week4_cluster_accuracy.png`, `week4_cluster_analysis.csv`, `week4_full_comparison.png`
 - **05 Error analysis:** `week5_final_comparison.png`, `week5_agreement.png`, `week5_accuracy_by_occupation.png`, `week5_accuracy_by_age.png`, `week5_feature_importances.png`, `week5_llm_feature_attribution.png`, `week5_llm_vs_xgb.png`, `week5_manager_removal.png`, `week5_manager_removal.csv`
 
-## Fine-tuning (created when notebook 06 is run)
+## Fine-tuning (notebook 06)
 
 | File | What it is |
 |---|---|
 | `finetune_raw.csv` | Per-row predictions of the LoRA fine-tuned Nano 4B on the 615 test rows |
 | `finetune_loss.png` | Training and validation loss curves |
 
-Once `finetune_raw.csv` exists, `python -m src.make_results_table` adds the fine-tuned model to `summary_table.csv` and the headline chart automatically.
+`python -m src.make_results_table` includes the fine-tuned model in `summary_table.csv` and the headline chart whenever `finetune_raw.csv` is present.
 
 ## Older summary tables
 

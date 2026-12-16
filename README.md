@@ -14,7 +14,8 @@ Built over a 6-week summer fellowship (FDS Emerge, 2026).
 2. **Few-shot examples help the small model and hurt the large one.** Five labelled examples lifted the 4B model from 64.4% to 70.4% (p = 0.02), bringing it level with XGBoost. The same examples dropped the 30B model to 62.4%, because its reasoning got much longer (≈1,060 tokens per answer vs. ≈190).
 3. **Reasoning didn't buy accuracy here.** Suppressing the 30B model's step-by-step reasoning gave the same accuracy (73.5% vs. 73.0%, p = 0.77) and was about 15% faster.
 4. **Occupation does most of the work.** It is the top feature for both RF and XGBoost (≈38% importance), and LLM accuracy tracks how clear-cut an occupation is. Ambiguous occupations such as *manager* (≈50/50 college rate) cap every model's accuracy.
-5. **The cost is speed.** XGBoost predicts in microseconds. Nemotron takes 3–4 seconds per row on a consumer or workstation GPU (≈10 s with few-shot reasoning on).
+5. **Fine-tuning closes most of the gap.** LoRA fine-tuning the 4B model on 1,000 labelled rows (13.5 minutes on a 16 GB RTX 5060 Ti) raised it from 64.4% to 71.2% (p = 0.003). That ties XGBoost and leaves it 2.3 points behind the 30B model, a gap that isn't statistically significant (p = 0.14). It also answers in about 0.2 s per row, since it outputs a single label with no reasoning.
+6. **The cost is speed.** XGBoost predicts in microseconds. Nemotron takes 3–4 seconds per row on a consumer or workstation GPU (≈10 s with few-shot reasoning on).
 
 ## Results
 
@@ -24,6 +25,7 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 |---|---|---|---|---|---|
 | **Nano 30B zero-shot, reasoning off** | **73.5%** (69.9–76.8) | 0.733 | 0.733 | 0 | 3.6 s |
 | Nano 30B zero-shot, reasoning on | 73.0% (69.4–76.4) | 0.729 | 0.731 | 0 | 4.2 s |
+| Nano 4B fine-tuned (LoRA) | 71.2% (67.5–74.7) | 0.712 | 0.715 | 0 | 0.2 s* |
 | XGBoost | 70.9% (67.2–74.4) | 0.707 | 0.707 | 0 | < 1 ms |
 | Nano 4B few-shot | 70.4% (66.7–73.9) | 0.706 | 0.710 | 3 | 4.2 s |
 | Nano 4B zero-shot | 64.4% (60.5–68.1) | 0.621 | 0.626 | 0 | 3.1 s |
@@ -33,7 +35,8 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 - **Source of truth:** `results/summary_table.csv` and `results/significance_vs_xgboost.csv`. Both are regenerated from the raw per-row predictions by `python -m src.make_results_table`. [`results/README.md`](results/README.md) explains every file in that folder.
 - **Unparsed answers.** Of the 30B few-shot run's 52, 36 hit the 2,048-token output limit mid-reasoning and 16 were request errors or timeouts. Scored only on the rows that did parse, that run reaches 68.2%. Earlier tables in the notebooks used that "parsed-only" convention, which is why some numbers there differ slightly.
 - **Balanced accuracy vs. AUC.** The LLMs output a hard label, not a probability, so their "AUC" is really balanced accuracy, and the table reports it under that name. With probabilities, RF and XGBoost reach an AUC of 0.680 and 0.745.
-- **Hardware.** 4B ran on an RTX 4060 laptop (8 GB). 30B (MoE, 3B active parameters, Q4_K_M) ran on an RTX 5000 Ada workstation (32 GB).
+- **Hardware.** 4B ran on an RTX 4060 laptop (8 GB). 30B (MoE, 3B active parameters, Q4_K_M) ran on an RTX 5000 Ada workstation (32 GB). LoRA fine-tuning ran on an RTX 5060 Ti desktop (16 GB).
+- \* **Fine-tuned speed.** The fine-tuned model runs in Hugging Face `transformers` rather than Ollama and outputs one label with no reasoning, so its time per row isn't directly comparable with the prompted runs.
 
 ## Method
 
@@ -42,7 +45,8 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 3. **Serialization.** Each row becomes one sentence, e.g. *"A 35-year-old male, divorced, working as a shipping receiving or inventory clerk. Located in OK."*
 4. **Prompting.** Zero-shot; few-shot with 5 fixed labelled examples; and, for 30B, a prompt that suppresses reasoning. Temperature is 0.1.
 5. **Evaluation.** Accuracy with Wilson 95% intervals, macro F1, and balanced accuracy, plus exact McNemar tests on the paired per-row predictions.
-6. **Error analysis.** Agreement between models, accuracy by occupation and age, tree feature importances, and K-Means clusters.
+6. **Fine-tuning.** LoRA (rank 16) on the 4B model, with adapters on the attention, MLP and Mamba input projections, trained on 1,000 balanced rows from the training split for 3 epochs, with loss on the label only.
+7. **Error analysis.** Agreement between models, accuracy by occupation and age, tree feature importances, and K-Means clusters.
 
 ## Repository layout
 
@@ -54,7 +58,7 @@ All models are scored on the same 615-row held-out test set (279 college / 336 n
 │   ├── 03_nano4b.ipynb               # Nano 4B zero/few-shot (laptop)
 │   ├── 04_nano30b.ipynb              # Nano 30B zero/few-shot/no-reasoning (workstation)
 │   ├── 05_error_analysis.ipynb       # agreement, attribution, manager experiment
-│   └── 06_finetune_lora.ipynb        # LoRA fine-tuning of 4B (not yet run)
+│   └── 06_finetune_lora.ipynb        # LoRA fine-tuning of 4B
 ├── src/
 │   ├── serialize.py                  # row -> sentence
 │   ├── prompts.py                    # zero-shot / few-shot / no-reasoning prompts
@@ -89,13 +93,13 @@ To rerun the experiments, install Ollama, pull the models (`ollama pull nemotron
 - **Small test set.** At 615 rows, differences under about 4 points are within noise. A larger test set would separate the top models.
 - **Few training rows for the baselines.** XGBoost saw only 2,460 rows of a roughly 1M-row dataset. Training it on far more data shows where the LLM's advantage in the scarce-data setting ends.
 - **Few-shot token budget.** Raising `max_tokens` for 30B few-shot, or turning reasoning off for that run, would remove most unparsed answers.
-- **Fine-tuning.** `06_finetune_lora.ipynb` (LoRA on Nano 4B) is written but not yet run. It asks whether a fine-tuned 4B can reach the 30B.
+- **Fine-tuning scale.** Fine-tuning used 1,000 rows and a single seed. More rows, the 30B model, or several seeds would show how far fine-tuning can go and how stable the gain is.
 - **LLM feature ablation.** The ablation setup in notebook 05 builds the perturbed inputs but doesn't yet rerun the model on them. Running it would show directly which fields Nemotron relies on.
 - **Synthetic data.** Nemotron-Personas-USA is synthetic, so results describe that distribution, not real people.
 
 ## Tech stack
 
-Python · pandas · scikit-learn · XGBoost · Ollama · NVIDIA Nemotron Nano (4B, 30B-A3B) · Jupyter
+Python · pandas · scikit-learn · XGBoost · Ollama · Hugging Face Transformers · PEFT (LoRA) · TRL · NVIDIA Nemotron Nano (4B, 30B-A3B) · Jupyter
 
 ## Author
 
