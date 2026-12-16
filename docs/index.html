@@ -7,6 +7,15 @@
 <meta name="description" content="NVIDIA Nemotron Nano (4B, 30B) vs. Random Forest and XGBoost on a tabular classification task: results, interactive explorer, and live XGBoost demo.">
 <meta property="og:title" content="Can a small LLM match XGBoost on tabular data?">
 <meta property="og:description" content="Nemotron Nano 30B, given only a prompt, matched an XGBoost model trained on 2,460 rows. Explore the results.">
+<script>
+  // Set the theme before first paint: saved choice, else the system setting
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
@@ -14,7 +23,8 @@
 <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3/plotly.min.js"></script>
 <script src="data.js"></script>
 <style>
-  :root {
+  :root, [data-theme="light"] {
+    color-scheme: light;
     --paper: #ffffff;
     --ink: #1f2430;
     --ink-2: #5b6475;
@@ -26,6 +36,33 @@
     --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
     --measure: 68ch;
+    --field: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.94);
+    --btn-hover: #343b4b;
+    --ci: #a3acb9;
+    --grid: #e8ecf1;
+    --ok: #0b7d63;
+    --bad: #b3471b;
+    --heat-0: #cce3fd; --heat-1: #9dc8f7; --heat-2: #6aabf1; --heat-3: #257de0; --heat-text: #1f2430;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #101826;
+    --ink: #e8edf5;
+    --ink-2: #9aa6b8;
+    --surface: #1a2436;
+    --rule: #2a3750;
+    --prompted: #338ced;
+    --finetuned: #00a888;
+    --classical: #e76624;
+    --field: #172133;
+    --nav-bg: rgba(16, 24, 38, 0.92);
+    --btn-hover: #cfd7e3;
+    --ci: #5d6b82;
+    --grid: #222e44;
+    --ok: #3ccf9f;
+    --bad: #ff8a5c;
+    --heat-0: #1c2b44; --heat-1: #1f4675; --heat-2: #2463a8; --heat-3: #338ced; --heat-text: #e8edf5;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 64px; }
@@ -38,11 +75,26 @@
   .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 
   /* nav */
-  .nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+  .nav { position: sticky; top: 0; z-index: 10; background: var(--nav-bg); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
   .nav .wrap { display: flex; align-items: center; gap: 28px; height: 52px; }
   .nav strong { font-weight: 600; font-size: 15px; margin-right: auto; }
   .nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
   .nav a:hover { color: var(--ink); }
+
+  .theme-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--field); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; flex: none; }
+  .theme-btn:hover { border-color: var(--ink-2); }
+  .theme-btn svg { width: 17px; height: 17px; }
+  [data-theme="dark"] .icon-moon, [data-theme="light"] .icon-sun { display: none; }
+
+  /* timeline: the project really is a sequence (summer, then fall) */
+  .timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; margin-top: 28px; }
+  .phase { border-top: 3px solid var(--rule); padding-top: 18px; }
+  .phase.summer { border-top-color: var(--prompted); }
+  .phase.fall { border-top-color: var(--finetuned); }
+  .phase h3 { margin: 0 0 2px; }
+  .phase .where { font-size: 15px; color: var(--ink-2); margin: 0 0 12px; }
+  .phase ol { margin: 0; padding-left: 22px; }
+  .phase li { margin-bottom: 8px; max-width: 52ch; }
 
   /* type scale (1.25) */
   h1 { font-size: 44px; line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 20px; max-width: 22ch; }
@@ -74,8 +126,8 @@
   .truth-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--rule); }
 
   button, select, input { font: inherit; color: inherit; }
-  .btn { background: var(--ink); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; font-size: 15px; font-weight: 500; }
-  .btn:hover { background: #343b4b; }
+  .btn { background: var(--ink); color: var(--paper); border: 0; border-radius: 6px; padding: 9px 16px; cursor: pointer; font-size: 15px; font-weight: 500; }
+  .btn:hover { background: var(--btn-hover); }
   .btn.quiet { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
   .btn.quiet:hover { border-color: var(--ink-2); }
 
@@ -103,9 +155,9 @@
   /* explore */
   .controls { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-end; margin: 18px 0 8px; }
   .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--ink-2); }
-  .field select, .field input[type=number] { font-size: 15px; color: var(--ink); padding: 7px 10px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; min-width: 120px; }
+  .field select, .field input[type=number] { font-size: 15px; color: var(--ink); padding: 7px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field); min-width: 120px; }
   .toggles { display: flex; flex-wrap: wrap; gap: 8px; }
-  .toggle { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px 5px 10px; font-size: 14px; cursor: pointer; user-select: none; background: #fff; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px 5px 10px; font-size: 14px; cursor: pointer; user-select: none; background: var(--field); }
   .toggle input { accent-color: var(--ink); margin: 0; }
   .toggle i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
   .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
@@ -116,7 +168,7 @@
   .seg label:has(input:checked) { background: var(--surface); }
   .seg label:has(input:focus-visible) { outline: 3px solid var(--prompted); outline-offset: -3px; }
   .scroll-box { max-height: 360px; overflow-y: auto; border: 1px solid var(--rule); border-radius: 6px; padding: 0 12px; }
-  .ok { color: #0b7d63; } .bad { color: #b3471b; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); }
 
   /* try it */
   .form { display: grid; grid-template-columns: 110px 140px 170px 1fr 100px; gap: 14px; margin: 18px 0 20px; }
@@ -131,7 +183,7 @@
   .note p { margin: 0 0 8px; }
   .note p:last-child { margin: 0; }
   code { font-family: var(--mono); font-size: 0.9em; background: var(--surface); padding: 1px 5px; border-radius: 4px; }
-  .note code { background: #fff; }
+  .note code { background: var(--field); }
 
   footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; font-size: 15px; color: var(--ink-2); }
 
@@ -148,6 +200,7 @@
     .form { grid-template-columns: 1fr 1fr; }
     .form .occ { grid-column: 1 / -1; }
     .result { grid-template-columns: 1fr; gap: 28px; }
+    .timeline { grid-template-columns: 1fr; gap: 28px; }
   }
 </style>
 </head>
@@ -160,6 +213,10 @@
     <a href="#explore" class="hide-sm">Explore</a>
     <a href="#try">Try it</a>
     <a href="https://github.com/itsjavi16/nemotron-tabular-classification">GitHub</a>
+    <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -217,6 +274,32 @@
       <div class="table-wrap"><table class="data" id="results-table"></table></div>
       <p class="small" style="margin-top:10px">p vs. XGBoost: exact McNemar test on the 615 paired predictions. Time per row for the fine-tuned model is measured in Hugging Face Transformers, the prompted models in Ollama.</p>
     </details>
+  </section>
+
+  <section id="journey" aria-labelledby="journey-h">
+    <h2 id="journey-h">How the project grew</h2>
+    <p>It started as a six-week summer fellowship and kept going through the fall, as my core courses in NC State's M.S. in Foundations of Data Science gave me new tools to apply.</p>
+    <div class="timeline">
+      <div class="phase summer">
+        <h3>Summer 2026</h3>
+        <p class="where">FDS-Emerge fellowship</p>
+        <ol>
+          <li>Sampled 5,000 people from Nemotron-Personas-USA and built a 2,460 / 615 train-test split</li>
+          <li>Trained Random Forest and XGBoost baselines</li>
+          <li>Turned each row into a sentence and prompted Nemotron 4B (laptop RTX 4060) and 30B (FDS workstation) through Ollama</li>
+          <li>Compared zero-shot, few-shot, and reasoning on vs. off; analyzed errors by occupation and age</li>
+        </ol>
+      </div>
+      <div class="phase fall">
+        <h3>Fall 2026</h3>
+        <p class="where">Applying my core coursework</p>
+        <ol start="5">
+          <li>LoRA fine-tuning of the 4B model with Hugging Face Transformers, PEFT and TRL</li>
+          <li>Rescored every model with one convention, 95% confidence intervals and paired McNemar tests</li>
+          <li>Built this site and a Streamlit app that queries Nemotron live</li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <section id="explore" aria-labelledby="explore-h">
@@ -313,7 +396,17 @@
   const D = window.SITE_DATA;
   const P = D.people;
   const N = P.age.length;
-  const C = { prompted: "#257de0", finetuned: "#00b894", classical: "#f47230", ink: "#1f2430", ink2: "#5b6475", rule: "#d5dbe4", grid: "#e8ecf1" };
+  // Colors come from the CSS custom properties, so charts follow the light/dark theme
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const C = {};
+  function readTheme() {
+    Object.assign(C, {
+      prompted: css("--prompted"), finetuned: css("--finetuned"), classical: css("--classical"),
+      ink: css("--ink"), ink2: css("--ink-2"), rule: css("--rule"), grid: css("--grid"), paper: css("--paper"), ci: css("--ci"),
+      heat: [css("--heat-0"), css("--heat-1"), css("--heat-2"), css("--heat-3")], heatText: css("--heat-text"),
+    });
+    font.color = C.ink;
+  }
   const CLASSICAL = new Set(["Random Forest", "XGBoost"]);
   const FINETUNED = new Set(["Nano 4B fine-tuned (LoRA)"]);
   const SHORT = {
@@ -333,7 +426,8 @@
   const cat = (c, i) => D.categories[c][i];
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
   const plotCfg = { displayModeBar: false, responsive: true };
-  const font = { family: "IBM Plex Sans, system-ui, sans-serif", color: C.ink, size: 14 };
+  const font = { family: "IBM Plex Sans, system-ui, sans-serif", color: "#1f2430", size: 14 };
+  readTheme();
 
   // ---- people ----
   const person = i => ({
@@ -388,10 +482,10 @@
     const traces = [{
       type: "scatter", mode: "lines", hoverinfo: "skip", showlegend: false,
       x: rows.flatMap(r => [r.lo, r.hi, null]), y: rows.flatMap(r => [name(r.model), name(r.model), null]),
-      line: { color: "#a3acb9", width: 3 },
+      line: { color: C.ci, width: 3 },
     }, {
       type: "scatter", mode: "markers", showlegend: false, x: rows.map(r => r.accuracy), y,
-      marker: { size: 15, color: rows.map(r => colorOf(r.model)), line: { color: "#fff", width: 2 } },
+      marker: { size: 15, color: rows.map(r => colorOf(r.model)), line: { color: C.paper, width: 2 } },
       customdata: rows.map(r => [pct(r.lo), pct(r.hi), r.f1.toFixed(3), r.unparsed, r.ms == null ? "< 1 ms" : (r.ms / 1000).toFixed(1) + " s"]),
       text: rows.map(r => r.model),
       hovertemplate: "<b>%{text}</b><br>Accuracy %{x:.1%} (95% CI %{customdata[0]}–%{customdata[1]})<br>Macro F1 %{customdata[2]}, unfinished answers %{customdata[3]}<br>Time per person %{customdata[4]}<extra></extra>",
@@ -401,11 +495,11 @@
       textposition: "middle right", textfont: { ...font, size: 14 },
     }];
     Plotly.newPlot("chart-results", traces, {
-      height: 400, margin: { l: narrow ? 125 : 250, r: narrow ? 48 : 30, t: 10, b: 50 }, font, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+      height: 400, margin: { l: narrow ? 125 : 250, r: narrow ? 48 : 30, t: 10, b: 50 }, font, paper_bgcolor: C.paper, plot_bgcolor: C.paper,
       xaxis: { range: [narrow ? 0.55 : 0.5, narrow ? 0.86 : 0.82], tickformat: ".0%", nticks: narrow ? 5 : 8, gridcolor: C.grid, zeroline: false, fixedrange: true,
                title: { text: "Test accuracy", font: { size: 13, color: C.ink2 } } },
       yaxis: { fixedrange: true, ticksuffix: "  " },
-      hoverlabel: { bgcolor: "#fff", bordercolor: C.rule, font: { ...font, size: 13 } },
+      hoverlabel: { bgcolor: C.paper, bordercolor: C.rule, font: { ...font, size: 13 } },
     }, plotCfg);
 
     const tr = [...D.summary].sort((a, b) => b.accuracy - a.accuracy).map(r => `<tr>
@@ -421,8 +515,11 @@
   // ---- explore: heatmaps ----
   const shown = new Set(D.models);
   const toggles = document.getElementById("model-toggles");
-  toggles.innerHTML = D.models.map((m, k) => `<label class="toggle"><input type="checkbox" data-m="${k}" checked>
-    <i style="background:${colorOf(m)}"></i>${SHORT[m]}</label>`).join("");
+  function renderToggles() {
+    toggles.innerHTML = D.models.map((m, k) => `<label class="toggle"><input type="checkbox" data-m="${k}" ${shown.has(m) ? "checked" : ""}>
+      <i style="background:${colorOf(m)}"></i>${SHORT[m]}</label>`).join("");
+  }
+  renderToggles();
   toggles.addEventListener("change", e => {
     const m = D.models[+e.target.dataset.m];
     e.target.checked ? shown.add(m) : shown.delete(m);
@@ -443,15 +540,15 @@
     });
     Plotly.react(el, [{
       type: "heatmap", z, x: cols.map(m => SHORT[m].replace(",", "").split(" ").join("<br>")), y: labels, zmin: 0.3, zmax: 1,
-      colorscale: [[0, "#cce3fd"], [0.33, "#9dc8f7"], [0.66, "#6aabf1"], [1, "#257de0"]],
-      text, texttemplate: "%{text}", textfont: { ...font, size: 13 }, xgap: 2, ygap: 2,
+      colorscale: [[0, C.heat[0]], [0.33, C.heat[1]], [0.66, C.heat[2]], [1, C.heat[3]]],
+      text, texttemplate: "%{text}", textfont: { ...font, color: C.heatText, size: 13 }, xgap: 2, ygap: 2,
       customdata: hover, hovertemplate: "%{y}<br>%{x}: %{customdata}<extra></extra>",
-      colorbar: { title: { text: "Accuracy", side: "top", font: { size: 12 } }, tickformat: ".0%", thickness: 10, len: 0.9 },
+      colorbar: { title: { text: "Accuracy", side: "top", font: { size: 12, color: C.ink2 } }, tickformat: ".0%", thickness: 10, len: 0.9, tickfont: { color: C.ink2 }, outlinewidth: 0 },
     }], {
-      height, margin: { l: 10, r: 10, t: 76, b: 10 }, font, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+      height, margin: { l: 10, r: 10, t: 76, b: 10 }, font, paper_bgcolor: C.paper, plot_bgcolor: C.paper,
       xaxis: { side: "top", fixedrange: true, tickfont: { size: 12 }, tickangle: 0 },
       yaxis: { autorange: "reversed", fixedrange: true, automargin: true, ticksuffix: "  " },
-      hoverlabel: { bgcolor: "#fff", bordercolor: C.rule, font: { ...font, size: 13 } },
+      hoverlabel: { bgcolor: C.paper, bordercolor: C.rule, font: { ...font, size: 13 } },
     }, plotCfg);
   }
 
@@ -549,6 +646,30 @@
     const n = window.innerWidth < 700;
     if (n !== wasNarrow) { wasNarrow = n; renderResults(); }
   });
+
+  // ---- light / dark theme ----
+  const themeBtn = document.getElementById("theme-btn");
+  function syncThemeButton() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.title = themeBtn.getAttribute("aria-label");
+  }
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    readTheme(); syncThemeButton();
+    renderHero(); renderResults(); renderToggles(); renderHeatmaps();
+  }
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    applyTheme(next);
+  });
+  // Follow the system setting until the visitor picks a theme themselves
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+    let saved = null; try { saved = localStorage.getItem("theme"); } catch (err) {}
+    if (!saved) applyTheme(e.matches ? "dark" : "light");
+  });
+  syncThemeButton();
 
   // ---- go ----
   renderHero();
